@@ -1,0 +1,8 @@
+{
+  "fixture_id": "RT-FX-001",
+  "status": "synthetic demonstration",
+  "project": {"id": "RT-EX-001", "question": "Can a reviewer trace a reported count to its source and run?"},
+  "dataset": {"id": "RT-DS-001", "origin": "Four invented observations maintained in this fixture", "observations": [2, 4, 7, 9]},
+  "run": {"id": "RT-RUN-001", "dataset_id": "RT-DS-001", "method": "Count observations strictly greater than the threshold", "threshold": 5, "reported_count": 2},
+  "claim": {"id": "RT-CL-001", "text": "Two of the four synthetic observations exceed 5.", "run_id": "RT-RUN-001", "evidence": {"relationship": "supports", "dataset_id": "RT-DS-001", "limitation": "Illustrates traceability with invented observations."}}
+}

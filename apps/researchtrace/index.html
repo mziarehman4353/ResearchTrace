@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d27">
+  <title>ResearchTrace</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script type="module" src="./src/app.js?v=4"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><img src="./icons/icon-192.png" alt="" width="36" height="36">ResearchTrace</a>
+    <span id="connection" class="connection" role="status">Checking offline access</span>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Research projects">
+      <section class="profiles" aria-label="Local profiles">
+        <label>Active profile<select id="profile-select"></select></label>
+        <button id="manage-profiles" type="button">Manage profiles</button>
+      </section>
+      <div class="sidebar-heading"><h1>Research projects</h1><button id="new-trace" class="primary">New trace</button></div>
+      <button id="import-project" type="button" hidden>Import project</button>
+      <input id="project-file" type="file" accept=".json,application/json" hidden>
+      <nav id="trace-list" aria-label="Saved traces"></nav>
+      <details class="install"><summary>Install on your device</summary>
+        <p>On iPhone or iPad, open Safari’s Share menu and choose Add to Home Screen. On Android or desktop, look for Install in your browser menu.</p>
+      </details>
+    </aside>
+    <section class="panel" aria-labelledby="trace-title">
+      <div class="panel-heading">
+        <div><span id="trace-kind" class="eyebrow"></span><h2 id="trace-title" tabindex="-1">Research trace</h2></div>
+        <div class="actions">
+          <button id="edit-trace" hidden>Edit trace</button>
+          <button id="export-project" hidden>Export project</button>
+          <button id="delete-trace" hidden>Delete project</button>
+        </div>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div id="detail"></div>
+      <section id="resources" class="trace-section" hidden>
+        <div class="sidebar-heading"><h3>Project records</h3><button id="add-resource">Add record</button></div>
+        <div id="resource-list"></div>
+      </section>
+      <form id="trace-form" hidden>
+        <fieldset><legend>Project</legend>
+          <label>Project title<input name="title" required maxlength="160"></label>
+          <label>Research question<textarea name="question" required maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset><legend>Claim and evidence</legend>
+          <label>Claim<textarea name="claim" required maxlength="2000"></textarea></label>
+          <label>Relationship<select name="relationship" required><option>Supports</option><option>Contradicts</option><option>Provides context</option></select></label>
+          <label>Limitation <span class="optional">(optional)</span><textarea name="limitation" maxlength="2000"></textarea></label>
+          <label>Dataset name<input name="dataset" required maxlength="160"></label>
+          <label>Source or source status<textarea name="source" required maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset><legend>Experiment run</legend>
+          <label>Method<textarea name="method" required maxlength="2000"></textarea></label>
+          <label>Configuration<textarea name="configuration" required maxlength="2000"></textarea></label>
+          <label>Reported result<textarea name="result" required maxlength="2000"></textarea></label>
+        </fieldset>
+        <div class="actions"><button type="submit" class="primary">Save on this device</button><button id="cancel" type="button">Cancel</button></div>
+      </form>
+    </section>
+  </main>
+  <dialog id="profile-dialog" aria-labelledby="profile-heading">
+    <h2 id="profile-heading">Local profiles</h2>
+    <p>Profiles organize records on this device. Anyone using this browser profile can switch between them.</p>
+    <form id="profile-form">
+      <label>Profile name<input name="name" required maxlength="80"></label>
+      <p id="profile-message" role="status"></p>
+      <div class="actions">
+        <button class="primary" type="submit">Save profile</button>
+        <button id="new-profile" type="button">New profile</button>
+        <button id="delete-profile" type="button">Delete profile</button>
+        <button id="close-profiles" type="button">Close</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="resource-dialog" aria-labelledby="resource-heading">
+    <h2 id="resource-heading">Project record</h2>
+    <form id="resource-form">
+      <label>Record type<select name="kind"></select></label>
+      <label>Title<input name="title" required maxlength="160"></label>
+      <div id="resource-fields"></div>
+      <p id="resource-message" role="status"></p>
+      <div class="actions"><button class="primary" type="submit">Save record</button><button id="close-resource" type="button">Cancel</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

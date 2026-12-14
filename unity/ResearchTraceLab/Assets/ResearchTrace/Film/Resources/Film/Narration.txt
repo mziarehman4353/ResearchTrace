@@ -1,0 +1,7 @@
+Scientific resources can be scattered across papers, datasets, notebooks, and experimental results. Finding each piece is only the first step.
+Consider three examples: a dataset without a clear source, a claim without a link to evidence, and a result without its configuration.
+ResearchTrace brings these records together in one environment, where a study can be followed from its first question to its final evidence.
+Start with an air quality project. Follow the links to its dataset, publication, research claim, and experiment. Each connection explains where the information came from.
+The example compares a hidden Markov model with a persistence baseline. Both methods use the same held out test days. The records preserve the settings, scores, and limitations.
+Walk through the research institution. Reception leads to the workspace, data center, evidence library, laboratory, and showcase. Each room reveals a different part of the same study.
+When projects, evidence, and experiments stay connected, others can examine how a result was reached. ResearchTrace. Explore. Investigate. Reproduce.

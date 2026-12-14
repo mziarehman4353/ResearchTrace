@@ -1,0 +1,14 @@
+{
+  "id": "RT-EXP-001",
+  "fixtureId": "RT-FX-001",
+  "duration": 12,
+  "stations": [
+    {"id":"question","label":"Question","model":"Question desk","symbol":"?","x":-4.8,"z":-1.2,"time":0,"marker":-4},
+    {"id":"dataset","label":"Dataset","model":"Dataset exhibit","symbol":"▥","x":-1.6,"z":-1.2,"time":3,"marker":-2.4},
+    {"id":"experiment","label":"Experiment","model":"Experiment bench","symbol":"∥","x":1.6,"z":-1.2,"time":6,"marker":0.8},
+    {"id":"evidence","label":"Evidence","model":"Evidence display","symbol":"✓","x":4.8,"z":-1.2,"time":9,"marker":2.4}
+  ],
+  "markerEnd": 4,
+  "cameraStart": -1.2,
+  "cameraEnd": 1.2
+}

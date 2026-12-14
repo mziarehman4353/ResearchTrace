@@ -1,0 +1,10 @@
+{
+  "name": "researchtrace",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
