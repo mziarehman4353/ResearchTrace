@@ -4,7 +4,7 @@ An evidence-centered research workspace and interactive 3D institution developed
 
 ![Exterior of the ResearchTrace virtual institution](apps/laravel/public/ui/campus/campus.jpg)
 
-[Web application](https://researchtrace-fki.vercel.app) · [Release downloads](https://github.com/mziarehman4353/ResearchTrace/releases) · [IEEE manuscript](ResearchTrace-Paper/ResearchTrace-IEEE.docx) · [Presentation decks](ResearchTrace-Presentations/)
+[Web application](https://researchtrace-fki.vercel.app) · [Release downloads](https://github.com/mziarehman4353/ResearchTrace/releases) ·
 
 ## From a claim to its evidence
 
@@ -25,8 +25,6 @@ Researchers document a question, dataset, experiment configuration, claim, and s
 | [scripts](scripts/) | Packaging, asset verification and Vercel staging |
 | [docs](docs/) | Integration guides, verification records and [planning documents](docs/planning/) |
 | [phases](phases/) | Original requirements, design documents and prototype milestones |
-| [ResearchTrace-Paper](ResearchTrace-Paper/) | IEEE Word manuscript, earlier PDF and LaTeX version, template and survey analysis code |
-| [ResearchTrace-Presentations](ResearchTrace-Presentations/) | Editable slide decks and PDF exports for the three subjects |
 
 ## Run locally
 
@@ -40,9 +38,3 @@ Clone the complete repository. Laravel reads fixtures from its sibling applicati
 Open the address printed by Artisan. Run the tests with **php artisan test**. See the [Laravel guide](apps/laravel/README.md) for account setup and project transfer.
 
 Open **unity/ResearchTraceLab** using Unity Hub and editor **6000.6.7f1**. For a packaged demonstration, see the [Windows presentation guide](docs/UMS%20Phase%208.md). The [deployment guide](scripts/vercel/README.md) covers hosting and migrations.
-
-## Study and recovery
-
-The usability evaluation included 37 eligible participants. The five FKI examples use synthetic study content. The [manuscript](ResearchTrace-Paper/ResearchTrace-IEEE.docx) describes the measures and limitations.
-
-Git restores the source and academic deliverables. Release downloads supply binary artifacts. A fresh checkout requires dependency installation and local environment configuration. Preserve the private survey export, application keys, database and private uploads in protected storage. Production database and file storage have independent backup requirements.
