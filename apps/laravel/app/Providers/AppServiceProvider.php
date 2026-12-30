@@ -15,6 +15,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('manage-researchers', fn (User $user) => $user->role === User::ADMIN);
         Gate::define('manage-projects', fn (User $user) => $user->role === User::RESEARCHER);
+        Gate::define('access-dashboard', fn (User $user) => in_array($user->role, [User::ADMIN, User::RESEARCHER], true));
         ResetPassword::createUrlUsing(fn (User $user, string $token) => rtrim(config('app.url'), '/').route(
             'password.reset', ['token' => $token, 'email' => $user->email], absolute: false,
         ));

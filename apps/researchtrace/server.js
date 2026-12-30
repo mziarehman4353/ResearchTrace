@@ -8,6 +8,8 @@ const assets = new Map([
   ["/manifest.webmanifest", ["manifest.webmanifest", "application/manifest+json"]],
   ["/sw.js", ["sw.js", "text/javascript"]],
   ["/trace-example.json", ["trace-example.json", "application/json"]],
+  ["/fki-projects.json", ["fki-projects.json", "application/json"]],
+  ["/icons/ums-logo.png", ["icons/ums-logo.png", "image/png"]],
   ...["app", "storage", "trace", "resources"].map(name => [`/src/${name}.js`, [`src/${name}.js`, "text/javascript"]]),
   ...["192", "512", "maskable"].map(name => [`/icons/icon-${name}.png`, [`icons/icon-${name}.png`, "image/png"]]),
 ]);

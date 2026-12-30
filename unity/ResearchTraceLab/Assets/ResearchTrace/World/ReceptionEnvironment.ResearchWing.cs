@@ -7,17 +7,23 @@ namespace ResearchTrace.Foundation
         private const float RoomWidth = 11f;
         private const float CorridorStart = 12f;
         private const float RoomEntrance = 19f;
+        internal ResearchAssetMotion Assistant { get; private set; }
         private static readonly string[] RoomNames =
         {
             "Research Workspace",
             "Dataset Discovery Center",
             "Scientific Evidence and Publication Library",
             "Experimental Research Laboratory",
-            "Scientific Exhibition and Research Showcase"
+            "Scientific Exhibition and Research Showcase",
+            "Datacenter and Digital Infrastructure"
         };
+
+        internal static Vector3 RoomApproach(int room) => new((room - 2) * RoomWidth, .05f, 15.5f);
 
         internal static string LocationAt(Vector3 position)
         {
+            if (IsOutside(position))
+                return "ResearchTrace campus";
             if (position.z < CorridorStart)
                 return "Reception and Information Center";
             if (position.z < RoomEntrance)
@@ -26,26 +32,29 @@ namespace ResearchTrace.Foundation
             return RoomNames[room];
         }
 
-        private void BuildResearchWing()
+        private void BuildResearchWing(bool furnishRooms)
         {
             Finish("Workspace green", new Color(.21f, .45f, .36f), .25f);
             Finish("Data blue", new Color(.21f, .49f, .66f), .3f);
             Finish("Library plum", new Color(.40f, .28f, .49f), .25f);
             Finish("Laboratory amber", new Color(.73f, .44f, .16f), .25f);
             Finish("Exhibition copper", new Color(.61f, .29f, .22f), .25f);
+            Finish("Infrastructure teal", new Color(.19f, .57f, .54f), .28f);
 
             Transform reception = root;
             root = Section(reception, "Research concourse", 0, CorridorStart);
-            Box("Concourse floor", 0, -.18f, 3.5f, 55, .34f, 7, "Stone", true);
-            Box("Concourse ceiling", 0, 4.85f, 3.5f, 55, .3f, 7, "Linen");
+            Box("Concourse floor", 5.5f, -.18f, 3.5f, 66, .34f, 7, "Stone", true);
+            Box("Concourse ceiling", 5.5f, 4.85f, 3.5f, 66, .3f, 7, "Linen");
+            Box("Concourse west wall", -27.5f, 2.35f, 3.5f, .28f, 4.7f, 7, "Linen", true);
+            Box("Concourse east wall", 38.5f, 2.35f, 3.5f, .28f, 4.7f, 7, "Linen", true);
+            Box("Concourse south west wall", -19, 2.35f, 0, 17, 4.7f, .28f, "Linen", true);
+            Box("Concourse south east wall", 24.5f, 2.35f, 0, 28, 4.7f, .28f, "Linen", true);
             foreach (float side in new[] { -1f, 1f })
             {
-                Box("Concourse end wall", side * 27.5f, 2.35f, 3.5f, .28f, 4.7f, 7, "Linen", true);
-                Box("Concourse south wall", side * 19f, 2.35f, 0, 17, 4.7f, .28f, "Linen", true);
                 Box("Reception marker", side * 7.25f, 3.5f, -.17f, 3.05f, .65f, .13f, "Pine");
                 Label("RECEPTION", side * 7.25f, 3.5f, -.08f, .25f, Linen, 180);
             }
-            Box("Concourse guide strip", 0, 0, 3.5f, 54, .028f, .09f, "Mint light");
+            Box("Concourse guide strip", 5.5f, 0, 3.5f, 65, .028f, .09f, "Mint light");
             for (int index = 0; index < RoomNames.Length; index++)
             {
                 float x = (index - 2) * RoomWidth;
@@ -55,12 +64,12 @@ namespace ResearchTrace.Foundation
 
             string[] finishesByRoom =
             {
-                "Workspace green", "Data blue", "Library plum", "Laboratory amber", "Exhibition copper"
+                "Workspace green", "Data blue", "Library plum", "Laboratory amber", "Exhibition copper", "Infrastructure teal"
             };
             string[] entranceSigns =
             {
                 "RESEARCH WORKSPACE", "DATASET DISCOVERY", "EVIDENCE & PUBLICATIONS",
-                "EXPERIMENTAL LAB", "RESEARCH SHOWCASE"
+                "EXPERIMENTAL LAB", "RESEARCH SHOWCASE", "DATACENTER"
             };
             for (int index = 0; index < RoomNames.Length; index++)
             {
@@ -73,7 +82,9 @@ namespace ResearchTrace.Foundation
                     case 2: Library(); break;
                     case 3: Laboratory(); break;
                     case 4: Showcase(); break;
+                    case 5: Datacenter(furnishRooms); break;
                 }
+                if (furnishRooms) FurnishRoom(index, finishesByRoom[index]);
             }
             root = reception;
         }
@@ -98,6 +109,7 @@ namespace ResearchTrace.Foundation
                 Box("Portal trim", side * 1.79f, 1.67f, -.18f, .16f, 3.34f, .22f, accent);
             }
             Box("Room header", 0, 4.03f, 0, 3.5f, 1.34f, .38f, accent, true);
+            UmsPlaque(3.15f, 4.32f, 12.78f, 1.42f);
             Label(title, 0, 3.92f, -.21f, .215f, Color.white);
             Label("CONCOURSE / RECEPTION", 0, 3.92f, .21f, .21f, Color.white, 180);
             Box("Room threshold", 0, 0, 0, 3.45f, .028f, .35f, accent);
@@ -111,25 +123,33 @@ namespace ResearchTrace.Foundation
 
         private void Workspace()
         {
-            Display("AIR QUALITY PREDICTION", "Temporal probabilistic models", 0, 3.05f, 12.65f, 8.4f, "Workspace green");
+            Display("RESEARCH WORKSPACE", "Project brief / Research question", 0, 3.05f, 12.65f, 8.4f, "Workspace green");
             for (int row = 0; row < 2; row++)
             {
-                Station(-3.55f, 3.1f + 3.05f * row, row == 0 ? "PROJECT BRIEF" : "RESEARCH QUESTION", "Timber", ResearchStation.Project);
-                Station(3.55f, 3.1f + 3.05f * row, row == 0 ? "TEAM WORK" : "PROJECT PROGRESS", "Timber", ResearchStation.Project);
+                Station(-3.55f, 3.1f + 3.05f * row, row == 0 ? "PROJECT BRIEF" : "RESEARCH QUESTION", "Timber", ResearchStation.Topic.Project);
+                Station(3.55f, 3.1f + 3.05f * row, row == 0 ? "TEAM WORK" : "PROJECT PROGRESS", "Timber", ResearchStation.Topic.Project);
             }
             Table("Collaboration table", 0, 9.5f, 3.2f, 1.5f, "Timber");
             Seat(-1.05f, 8.36f);
             Seat(1.05f, 8.36f);
             Seat(0, 10.64f);
+            Assistant = ResearchAssetMotion.Place(root, "ResearchAssistant", new Vector3(2.9f, 0, 8.3f), -20, "Idle");
+            if (Assistant != null)
+            {
+                ResearchAssetMotion.Place(root, "ScientificTerminal", new Vector3(3.75f, 0, 8.73f), -20, "DisplaySurvey");
+                Label("RESEARCH ASSISTANT", 2.9f, 2.07f, 8.25f, .15f, Linen);
+                Label("LOOK HERE AND PRESS E FOR THE PROJECT BRIEF", 2.9f, 1.86f, 8.23f, .075f, Linen);
+                AddStation(ResearchStation.Topic.Project, 2.9f, 1.45f, 8.1f, Assistant);
+            }
         }
 
         private void DataCenter()
         {
-            Display("JAKARTA AIR QUALITY DATASET", "Source  /  License  /  Variables  /  Preprocessing", 0, 3.05f, 12.65f, 8.5f, "Data blue");
-            Station(-3.55f, 3.35f, "DATASET CATALOG", "Linen", ResearchStation.Dataset);
-            Station(3.55f, 3.35f, "DATA PROVENANCE", "Linen", ResearchStation.Dataset);
-            Station(-3.55f, 7.9f, "VARIABLE INDEX", "Linen", ResearchStation.Dataset);
-            Station(3.55f, 7.9f, "QUALITY CHECKS", "Linen", ResearchStation.Dataset);
+            Display("DATASET DISCOVERY", "Source  /  License  /  Variables  /  Preprocessing", 0, 3.05f, 12.65f, 8.5f, "Data blue");
+            Station(-3.55f, 3.35f, "DATASET CATALOG", "Linen", ResearchStation.Topic.Dataset);
+            Station(3.55f, 3.35f, "DATA PROVENANCE", "Linen", ResearchStation.Topic.Dataset);
+            Station(-3.55f, 7.9f, "VARIABLE INDEX", "Linen", ResearchStation.Topic.Dataset);
+            Station(3.55f, 7.9f, "QUALITY CHECKS", "Linen", ResearchStation.Topic.Dataset);
             Box("Central visualization plinth", 0, .44f, 10.35f, 3.65f, .88f, 1.55f, "Slate", true);
             for (int i = 0; i < AirQualityStudy.MonthlyPm25.Length; i++)
             {
@@ -138,7 +158,7 @@ namespace ResearchTrace.Foundation
                 Box("Illustrative data column", x, .9f + height / 2, 10.35f, .20f, height, .24f, "Data blue");
             }
             Label("ILLUSTRATIVE AIR QUALITY SERIES", 0, .63f, 9.55f, .14f, Linen);
-            AddStation(ResearchStation.Dataset, 0, 1.58f, 9.55f);
+            AddStation(ResearchStation.Topic.Dataset, 0, 1.58f, 9.55f);
         }
 
         private void Library()
@@ -149,8 +169,8 @@ namespace ResearchTrace.Foundation
             Box("Evidence connection rail", 0, 2.33f, z, 5.7f, .045f, .045f, "Mint light");
             for (int i = -1; i <= 1; i++)
                 Box("Evidence relationship node", i * 2.7f, 2.33f, z - .045f, .26f, .26f, .1f, "Library plum");
-            Station(-3.55f, 3.35f, "PUBLICATION SEARCH", "Timber", ResearchStation.Publication);
-            Station(3.55f, 3.35f, "DOI & ABSTRACT", "Timber", ResearchStation.Publication);
+            Station(-3.55f, 3.35f, "PUBLICATION SEARCH", "Timber", ResearchStation.Topic.Evidence);
+            Station(3.55f, 3.35f, "DOI & ABSTRACT", "Timber", ResearchStation.Topic.Evidence);
             Table("Reading table", -3.4f, 8.1f, 2.15f, .95f, "Timber");
             Table("Reading table", 3.4f, 8.1f, 2.15f, .95f, "Timber");
             Seat(-3.4f, 7.25f);
@@ -161,14 +181,14 @@ namespace ResearchTrace.Foundation
 
         private void Laboratory()
         {
-            Display("AIR QUALITY PREDICTION RUN", "Hidden Markov model / Persistence baseline", 0, 3.05f, 12.65f, 8.5f, "Laboratory amber");
-            Station(-3.55f, 3.25f, "METHOD & SEED", "Linen", ResearchStation.Experiment);
-            Station(3.55f, 3.25f, "EXPERIMENT HISTORY", "Linen", ResearchStation.Experiment);
-            Station(-3.55f, 7.25f, "CONFIGURATION", "Linen", ResearchStation.Experiment);
-            Station(3.55f, 7.25f, "METRICS & LIMITS", "Linen", ResearchStation.Experiment);
+            Display("EXPERIMENT RUNS", "Method / Configuration / Results", 0, 3.05f, 12.65f, 8.5f, "Laboratory amber");
+            Station(-3.55f, 3.25f, "METHOD & SEED", "Linen", ResearchStation.Topic.Experiment);
+            Station(3.55f, 3.25f, "EXPERIMENT HISTORY", "Linen", ResearchStation.Topic.Experiment);
+            Station(-3.55f, 7.25f, "CONFIGURATION", "Linen", ResearchStation.Topic.Experiment);
+            Station(3.55f, 7.25f, "METRICS & LIMITS", "Linen", ResearchStation.Topic.Experiment);
             Table("Results island", 0, 9.6f, 3.5f, 1.55f, "Slate");
-            Display("RESULTS COMPARISON", "HMM  /  Persistence", 0, 1.65f, 9.85f, 2.9f, "Laboratory amber");
-            AddStation(ResearchStation.Experiment, 0, 1.65f, 9.71f);
+            Display("EXPERIMENT RECORD", "Inspect the active study", 0, 1.65f, 9.85f, 2.9f, "Laboratory amber");
+            AddStation(ResearchStation.Topic.Experiment, 0, 1.65f, 9.71f);
             Box("Compute rack", 4.4f, 1.1f, 11.6f, 1.1f, 2.2f, 1.1f, "Slate", true);
             for (int row = 0; row < 7; row++)
                 Box("Compute rack status strip", 4.4f, .37f + row * .24f, 11.03f, .74f, .045f, .035f, "Mint light");
@@ -185,13 +205,47 @@ namespace ResearchTrace.Foundation
                 Display(side < 0 ? "PROJECT POSTER" : "EVIDENCE TRAIL",
                     side < 0 ? "Question / Method / Findings" : "Project / Data / Run / Claim",
                     x, 1.88f, 3.75f, 2.25f, "Exhibition copper");
-                AddStation(ResearchStation.Showcase, x, 1.88f, 3.62f);
+                AddStation(ResearchStation.Topic.Showcase, x, 1.88f, 3.62f);
                 for (int row = 0; row < 2; row++)
                 {
                     Seat(side * 1.45f, 6.3f + row * 1.55f);
                     Seat(side * 2.65f, 6.3f + row * 1.55f);
                 }
             }
+        }
+
+        private void Datacenter(bool activityLights)
+        {
+            Display("STUDY PROVENANCE", "Inspect the connected source and revision at a station",
+                0, 3.05f, 12.65f, 8.5f, "Infrastructure teal");
+            Station(-3.55f, 3.35f, "SNAPSHOT ORIGIN", "Linen", ResearchStation.Topic.Datacenter);
+            Station(3.55f, 3.35f, "REVISION & ACCESS", "Linen", ResearchStation.Topic.Datacenter);
+            foreach (float side in new[] { -1f, 1f })
+            {
+                float x = side * 3.5f;
+                if (ResearchAssetMotion.Place(root, "ServerRack", new Vector3(x, 0, 8.6f), 0, "Cooling") != null)
+                {
+                    var footprint = new GameObject("Server rack collision").AddComponent<BoxCollider>();
+                    footprint.transform.SetParent(root, false);
+                    footprint.transform.localPosition = new Vector3(x, 1.03f, 8.6f);
+                    footprint.size = new Vector3(.77f, 2.06f, .72f);
+                    if (activityLights) AddRackIndicators(x);
+                    continue;
+                }
+                Box("Infrastructure rack", x, 1.33f, 8.6f, 1.6f, 2.66f, 1.45f, "Slate", true);
+                for (int slot = 0; slot < 8; slot++)
+                    Box("Rack indicator", x, .37f + slot * .25f, 7.85f, .96f, .046f, .047f, "Mint light");
+            }
+        }
+
+        private void AddRackIndicators(float x)
+        {
+            var lights = new Renderer[4];
+            for (int i = 0; i < lights.Length; i++)
+                lights[i] = Primitive("Rack activity LED", PrimitiveType.Cube,
+                    new Vector3(x + .19f + i * .036f, 1.93f, 8.22f),
+                    new Vector3(.022f, .022f, .026f), "Mint light", false).GetComponent<Renderer>();
+            root.gameObject.AddComponent<ResearchRackIndicators>().SetLights(lights);
         }
 
         private void Display(string title, string detail, float x, float y, float z, float width, string accent)
@@ -202,7 +256,7 @@ namespace ResearchTrace.Foundation
             Label(detail, x, y - .22f, z - .12f, width > 3f ? .16f : .11f, Linen);
         }
 
-        private void Station(float x, float z, string title, string counter, ResearchStation record)
+        private void Station(float x, float z, string title, string counter, ResearchStation.Topic record)
         {
             Table("Research workstation", x, z, 2.2f, 1.15f, counter);
             Box("Monitor stand", x, 1.06f, z + .26f, .14f, .36f, .14f, "Slate");
@@ -213,9 +267,10 @@ namespace ResearchTrace.Foundation
             Seat(x, z - .97f);
         }
 
-        private void AddStation(ResearchStation record, float x, float y, float z)
+        private void AddStation(ResearchStation.Topic record, float x, float y, float z,
+            ResearchAssetMotion motion = null, string equipmentClip = null)
         {
-            Stations.Add(new ResearchStation(record, root.TransformPoint(new Vector3(x, y, z))));
+            Stations.Add(new ResearchStation(record, root.TransformPoint(new Vector3(x, y, z)), motion, equipmentClip));
         }
 
         private void Table(string name, float x, float z, float width, float depth, string finish)

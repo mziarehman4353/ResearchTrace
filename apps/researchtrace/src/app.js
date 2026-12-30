@@ -1,4 +1,4 @@
-import { fields, relationships, sampleTrace, validateTrace } from "./trace.js?v=4";
+import { fields, metadataFields, researchChecklist, stages, relationships, sampleTrace, validateTrace } from "./trace.js?v=4";
 import { deleteProfile, listProfiles, listTraces, saveProfile, writeTrace } from "./storage.js?v=4";
 import { removeResource, resourceTypes, updateResources } from "./resources.js?v=4";
 
@@ -12,10 +12,24 @@ const edit = get("edit-trace");
 const connection = get("connection");
 if (hosted) {
   form.querySelector('[type="submit"]').textContent = "Save project";
+  get("new-trace").textContent = "New project";
+  const shortcuts = document.createElement("div");
+  shortcuts.className = "actions record-shortcuts";
+  for (const [kind, label] of [["dataset", "Add dataset"], ["publication", "Add publication"], ["run", "Add experiment run"], ["claim", "Add claim"], ["evidence", "Link evidence"]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => openResource(undefined, kind));
+    shortcuts.append(button);
+  }
+  get("resource-list").before(shortcuts);
 }
 
 let records = [];
 let example;
+let samples = [];
+let templateResources;
+const isExample = record => Boolean(record && (record === example || samples.includes(record)));
 let selected;
 let draft;
 let saving = false;
@@ -23,6 +37,7 @@ let profiles = [];
 let activeProfile;
 let editingProfile;
 let editingResource;
+let currentStep = 0;
 const profileSelect = get("profile-select");
 const profileForm = get("profile-form");
 const profileDialog = get("profile-dialog");
@@ -39,16 +54,49 @@ function report(text, error = false) {
 }
 
 function renderList() {
-  const buttons = [example, ...records].filter(Boolean).map(record => {
+  const query = get("project-search").value.trim().toLowerCase();
+  const buttons = [...records, ...samples, example].filter(record => record && [record.title, record.discipline, record.keywords].join(" ").toLowerCase().includes(query)).map(record => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "trace-button";
-    button.textContent = record.title;
+    const name = document.createElement("span");
+    name.textContent = record.title;
+    const status = document.createElement("small");
+    status.textContent = isExample(record) ? "Synthetic example" : stages[record.stage ?? "active"];
+    button.append(name, status);
     if (record.id === selected?.id) button.setAttribute("aria-current", "true");
     button.addEventListener("click", () => show(record, true));
     return button;
   });
   list.replaceChildren(...buttons);
+  if (!buttons.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No matching projects.";
+    list.append(empty);
+  }
+}
+get("project-search").addEventListener("input", renderList);
+
+function renderProgress(record) {
+  const panel = get("project-progress");
+  panel.hidden = !record || isExample(record);
+  if (panel.hidden) return;
+  const checklist = researchChecklist(record);
+  const count = Object.values(checklist).filter(Boolean).length;
+  const heading = document.createElement("h3");
+  heading.textContent = `${stages[record.stage ?? "active"]} · ${count} of 4 research milestones complete`;
+  const progress = document.createElement("progress");
+  progress.max = 4;
+  progress.value = count;
+  progress.setAttribute("aria-label", "Research milestones complete");
+  const milestones = document.createElement("ul");
+  for (const [label, done] of Object.entries(checklist)) {
+    const item = document.createElement("li");
+    item.className = done ? "milestone-complete" : "milestone-pending";
+    item.textContent = `${done ? "Complete" : "Pending"} · ${label}`;
+    milestones.append(item);
+  }
+  panel.replaceChildren(heading, progress, milestones);
 }
 
 function section(heading, entries) {
@@ -61,7 +109,7 @@ function section(heading, entries) {
     const term = document.createElement("dt");
     term.textContent = key;
     const description = document.createElement("dd");
-    description.textContent = value;
+    description.textContent = value || "Not recorded yet";
     data.append(term, description);
   }
   container.append(label, data);
@@ -73,20 +121,35 @@ function show(record, focus = false) {
   selected = record;
   draft = undefined;
   renderList();
+  renderProgress(record);
   form.hidden = true;
   detail.hidden = false;
   edit.hidden = !record;
-  get("delete-trace").hidden = !record || record === example;
-  get("export-project").hidden = !record || record === example;
-  get("resources").hidden = !record || record === example;
-  if (record && record !== example) renderResources(record.resources ?? []);
-  edit.textContent = record === example ? "Use as template" : "Edit trace";
+  get("delete-trace").hidden = !record || isExample(record);
+  get("export-project").hidden = !record || isExample(record);
+  get("resources").hidden = !record || isExample(record);
+  if (hosted) {
+    const review = get("workspace-review");
+    review.hidden = !record || isExample(record);
+    if (!review.hidden) review.href = document.body.dataset.workspaceReview.replace("__project__", encodeURIComponent(record.id));
+    if (focus) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("new");
+      url.searchParams.delete("project");
+      if (!review.hidden) url.searchParams.set("project", record.id);
+      window.history.replaceState(null, "", url);
+    }
+  }
+  if (record && !isExample(record)) renderResources(record.resources ?? []);
+  edit.textContent = isExample(record) ? "Use as template" : hosted ? "Edit research brief" : "Edit trace";
   title.textContent = record?.title ?? "No saved projects";
-  get("trace-kind").textContent = record ? (record === example ? "Synthetic example" : (hosted ? "Saved to workspace" : "Saved on this device")) : "";
+  get("trace-kind").textContent = record ? (isExample(record) ? "Synthetic example" : (hosted ? "Saved to workspace" : "Saved on this device")) : "";
   report("");
   detail.replaceChildren();
   if (record) {
     const ids = record.references ?? {};
+    const metadata = [["Discipline", record.discipline], ["Keywords", record.keywords], ["Target date", record.targetDate], ["Abstract / objective", record.abstract]].filter(([, value]) => value);
+    if (metadata.length) detail.append(section("Project information", metadata));
     detail.append(
       section("Research question", [["Question", record.question]]),
       section("Claim and evidence", [
@@ -105,22 +168,54 @@ function show(record, focus = false) {
 
 function openForm(record) {
   if (saving || !activeProfile) return;
-  draft = record === example ? undefined : record;
+  draft = isExample(record) ? undefined : record;
+  templateResources = isExample(record) ? structuredClone(record.resources ?? []) : undefined;
   form.reset();
   if (record) {
-    for (const key of fields) form.elements.namedItem(key).value = record[key] ?? "";
+    for (const key of [...fields, ...metadataFields]) form.elements.namedItem(key).value = record[key] ?? "";
   }
-  title.textContent = draft ? "Edit trace" : "New trace";
+  form.elements.namedItem("stage").value = record?.stage ?? (record ? "active" : "draft");
+  title.textContent = hosted ? (draft ? "Edit research brief" : "New project") : (draft ? "Edit trace" : "New trace");
+  if (hosted) get("workspace-review").hidden = true;
   get("trace-kind").textContent = "";
   detail.hidden = true;
   edit.hidden = true;
   get("delete-trace").hidden = true;
   get("export-project").hidden = true;
   get("resources").hidden = true;
+  get("project-progress").hidden = true;
   form.hidden = false;
+  selectFormStep(0);
+  updateStageHelp();
   report("");
   form.elements.namedItem("title").focus();
 }
+
+function selectFormStep(step) {
+  currentStep = step;
+  for (const fieldset of form.querySelectorAll("[data-step]")) fieldset.hidden = Number(fieldset.dataset.step) !== step;
+  for (const button of form.querySelectorAll("[data-form-step]")) {
+    if (Number(button.dataset.formStep) === step) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  }
+  get("form-back").hidden = step === 0;
+  get("form-next").hidden = step === 2;
+}
+
+function updateStageHelp() {
+  const stage = form.elements.namedItem("stage").value;
+  get("stage-help").textContent = {
+    draft: "Save a title and continue the research later.",
+    active: "Save the title and question. Add datasets, runs and evidence as they become available.",
+    ready: "Complete the brief and all four research milestones, including linked records and limitations.",
+  }[stage];
+}
+
+form.noValidate = true;
+for (const button of form.querySelectorAll("[data-form-step]")) button.addEventListener("click", () => selectFormStep(Number(button.dataset.formStep)));
+get("form-back").addEventListener("click", () => selectFormStep(currentStep - 1));
+get("form-next").addEventListener("click", () => selectFormStep(currentStep + 1));
+form.elements.namedItem("stage").addEventListener("change", updateStageHelp);
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
@@ -129,10 +224,12 @@ form.addEventListener("submit", async event => {
   saving = true;
   submit.disabled = true;
   try {
-    const content = validateTrace(Object.fromEntries(new FormData(form)));
+    const resources = draft?.resources ?? templateResources ?? [];
+    const content = validateTrace({ ...Object.fromEntries(new FormData(form)), resources });
     const revision = draft?.revision ?? 0;
     const record = {
       ...draft, ...content, ownerId: activeProfile.id,
+      resources,
       id: draft?.id ?? crypto.randomUUID(), revision: revision + 1,
     };
     await writeTrace(record, activeProfile.id, revision);
@@ -163,14 +260,19 @@ function updateConnection() {
 async function initialize() {
   get("new-trace").disabled = true;
   get("manage-profiles").disabled = true;
-  const [fixtureResult, profileResult] = await Promise.allSettled([
+  const [fixtureResult, profileResult, samplesResult] = await Promise.allSettled([
     fetch(document.body.dataset.workspaceFixture ?? "./trace-example.json").then(response => {
       if (!response.ok) throw new Error("Example unavailable");
       return response.json();
     }),
     listProfiles(),
+    fetch(document.body.dataset.workspaceSamples ?? "./fki-projects.json").then(response => {
+      if (!response.ok) throw new Error("FKI examples unavailable");
+      return response.json();
+    }),
   ]);
   if (fixtureResult.status === "fulfilled") example = sampleTrace(fixtureResult.value);
+  if (samplesResult.status === "fulfilled") samples = samplesResult.value.map(sample => ({ ...sample.trace, discipline: sample.discipline, id: sample.id }));
   try {
     if (profileResult.status === "rejected") throw profileResult.reason;
     profiles = profileResult.value;
@@ -178,6 +280,16 @@ async function initialize() {
     get("new-trace").disabled = false;
     get("manage-profiles").disabled = false;
     get("import-project").hidden = !hosted;
+    if (hosted) {
+      const request = new URLSearchParams(window.location.search);
+      const project = request.get("project");
+      if (request.has("new")) openForm();
+      else if (project) {
+        const requested = records.find(record => record.id === project);
+        if (requested) show(requested, true);
+        else report("That project is unavailable in this workspace.", true);
+      }
+    }
   } catch {
     show(example);
     report(hosted ? "Could not load the workspace. Sign in again or reload the page." : "Device storage is unavailable. Close older tabs and reload.", true);
@@ -232,7 +344,7 @@ async function activateProfile(profile) {
     saving = false;
     profileSelect.disabled = false;
   }
-  show(records[0] ?? example);
+  show(records[0] ?? samples[0] ?? example);
 }
 
 function profileEditor(profile) {
@@ -302,14 +414,14 @@ get("delete-profile").addEventListener("click", () => {
   changeProfile(() => deleteProfile(profile));
 });
 get("delete-trace").addEventListener("click", async () => {
-  if (!selected || selected === example || saving || !confirm("Delete this project and its records?")) return;
+  if (!selected || isExample(selected) || saving || !confirm("Delete this project and its records?")) return;
   const record = selected;
   saving = true;
   try {
     await writeTrace(record, activeProfile.id, record.revision, true);
     records = records.filter(item => item.id !== record.id);
     saving = false;
-    show(records[0] ?? example, true);
+    show(records[0] ?? samples[0] ?? example, true);
     report("Project deleted.");
   } catch (error) {
     report(error.message, true);
@@ -394,11 +506,11 @@ function drawResourceFields() {
   get("resource-fields").replaceChildren(...controls);
 }
 
-function openResource(resource) {
-  if (saving) return;
+function openResource(resource, kind = "dataset") {
+  if (saving || !selected || isExample(selected)) return;
   editingResource = resource;
   resourceForm.reset();
-  kindSelect.value = resource?.kind ?? "dataset";
+  kindSelect.value = resource?.kind ?? kind;
   kindSelect.disabled = Boolean(resource);
   resourceForm.elements.namedItem("title").value = resource?.title ?? "";
   get("resource-message").textContent = "";
@@ -411,6 +523,7 @@ async function updateProjectRecords(change) {
   saving = true;
   try {
     const updated = { ...selected, resources: change(selected.resources ?? []), revision: selected.revision + 1 };
+    validateTrace(updated);
     await writeTrace(updated, activeProfile.id, selected.revision);
     records = records.map(item => item.id === updated.id ? updated : item);
     resourceDialog.close();
@@ -438,7 +551,7 @@ resourceForm.addEventListener("submit", event => {
 });
 
 get("export-project").addEventListener("click", () => {
-  if (!selected || selected === example || saving) return;
+  if (!selected || isExample(selected) || saving) return;
   const trace = { ...validateTrace(selected), resources: selected.resources ?? [] };
   const data = JSON.stringify({ format: "researchtrace-project", version: 1, trace }, null, 2);
   const link = document.createElement("a");

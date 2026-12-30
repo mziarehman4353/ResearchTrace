@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Models\ResearchProjectFile;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -11,9 +13,65 @@ class WorkspaceTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_research_drafts_can_be_resumed_and_review_readiness_requires_evidence(): void
+    {
+        $owner = User::factory()->create();
+        $id = (string) Str::uuid();
+        $uri = '/workspace/projects/'.$id;
+        $draft = ['title' => 'Draft network study', 'stage' => 'draft', 'discipline' => 'Networks', 'keywords' => 'wifi, campus', 'targetDate' => '2027-03-15'];
+        $this->actingAs($owner)->putJson($uri, ['revision' => 0, 'trace' => $draft])->assertCreated();
+        $this->getJson('/workspace/projects')->assertJsonPath('0.stage', 'draft')->assertJsonPath('0.question', '')
+            ->assertJsonPath('0.targetDate', '2027-03-15');
+        $this->get('/dashboard?q=networks&stage=draft')->assertOk()->assertSee('Draft network study');
+        $this->get('/dashboard?stage=ready')->assertOk()->assertDontSee('Draft network study');
+        $this->post($uri.'/unity-access')->assertRedirect('/dashboard');
+        $token = session('unity_access.token');
+        $this->getJson('/api/v1/exhibits/projects/'.$id, ['Authorization' => 'Bearer '.$token])->assertOk()
+            ->assertJsonPath('records.0.fields.1.value', 'Not recorded yet')->assertJsonPath('records.0.fields.2.value', 'Draft');
+
+        $this->putJson($uri, ['revision' => 1, 'trace' => [...$draft, 'stage' => 'active']])->assertUnprocessable();
+        $active = [...$draft, 'stage' => 'active', 'question' => 'Which layout has better coverage?'];
+        $this->putJson($uri, ['revision' => 1, 'trace' => $active])->assertOk()->assertJsonPath('revision', 2);
+        $sample = app(\App\Support\FkiProjects::class)->all()[1]['trace'];
+        $complete = [...$sample, ...$draft, 'question' => $sample['question'], 'stage' => 'ready'];
+        $this->putJson($uri, ['revision' => 2, 'trace' => [...$complete, 'resources' => []]])->assertUnprocessable();
+        $this->putJson($uri, ['revision' => 2, 'trace' => $complete])->assertOk()->assertJsonPath('revision', 3);
+        $this->get('/dashboard?stage=ready')->assertOk()->assertSee('Draft network study')->assertSee('4/4 milestones');
+        $this->get($uri.'/review')->assertOk()->assertSee('Ready for review')->assertSee('Networks');
+        $this->putJson($uri, ['revision' => 3, 'trace' => [...$complete, 'limitation' => '']])->assertUnprocessable();
+        $this->getJson('/workspace/projects')->assertJsonPath('0.revision', 3);
+    }
+
+    public function test_supporting_files_are_private_and_follow_reviewer_access_and_project_deletion(): void
+    {
+        $owner = User::factory()->create();
+        $reviewer = User::factory()->create();
+        $other = User::factory()->create();
+        $id = (string) Str::uuid();
+        $uri = '/workspace/projects/'.$id;
+        $this->actingAs($owner)->putJson($uri, ['revision' => 0, 'trace' => ['title' => 'File study', 'stage' => 'draft']])->assertCreated();
+        $data = "station,value\nA,3\n";
+        $this->post($uri.'/files', ['file' => UploadedFile::fake()->createWithContent('dataset.csv', $data), 'description' => 'Sample observations'])->assertRedirect($uri.'/review');
+        $file = ResearchProjectFile::query()->sole();
+        $this->assertSame(hash('sha256', $data), $file->sha256);
+        $url = $uri.'/files/'.$file->id;
+        $this->get($url)->assertOk()->assertHeader('Content-Type', 'application/octet-stream')->assertContent($data);
+        $this->get($uri.'/review')->assertOk()->assertSee('dataset.csv')->assertSee('Sample observations');
+        $this->actingAs($reviewer)->get($url)->assertNotFound();
+        $this->actingAs($owner)->post($uri.'/reviewers', ['email' => $reviewer->email])->assertRedirect();
+        $this->actingAs($reviewer)->get($url)->assertOk()->assertContent($data);
+        $this->delete($url)->assertNotFound();
+        $this->post($uri.'/files', ['file' => UploadedFile::fake()->createWithContent('test.txt', 'text')])->assertNotFound();
+        $this->actingAs($other)->get($url)->assertNotFound();
+        $this->actingAs($owner)->delete($uri.'/reviewers/'.$reviewer->id)->assertRedirect();
+        $this->actingAs($reviewer)->get($url)->assertNotFound();
+        $this->actingAs($owner)->deleteJson($uri, ['revision' => 1])->assertNoContent();
+        $this->assertDatabaseCount('research_project_files', 0);
+    }
+
     public function test_visitors_get_the_visual_tour_and_private_routes_require_sign_in(): void
     {
-        $this->get('/')->assertOk()->assertSee('Follow the evidence')->assertSee('data-station', false);
+        $this->get('/')->assertOk()->assertSee('ResearchTrace Institute')->assertSee('data-station', false);
         $this->get('/workspace')->assertRedirect('/sign-in');
         $this->getJson('/workspace/projects')->assertUnauthorized();
         $this->get('/workspace-assets/src/app.js?v=4')->assertOk();

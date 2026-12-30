@@ -13,7 +13,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./"><img src="./icons/icon-192.png" alt="" width="36" height="36">ResearchTrace</a>
+    <a class="brand" href="./"><img class="ums-offline-logo" src="./icons/ums-logo.png" alt="Universitas Muhammadiyah Surakarta" width="128" height="50"><span>ResearchTrace<small>FKI · Academic student project</small></span></a>
     <span id="connection" class="connection" role="status">Checking offline access</span>
   </header>
   <main class="workspace">
@@ -25,6 +25,7 @@
       <div class="sidebar-heading"><h1>Research projects</h1><button id="new-trace" class="primary">New trace</button></div>
       <button id="import-project" type="button" hidden>Import project</button>
       <input id="project-file" type="file" accept=".json,application/json" hidden>
+      <label class="project-search">Find project<input type="search" id="project-search" placeholder="Search title, discipline or keywords"></label>
       <nav id="trace-list" aria-label="Saved traces"></nav>
       <details class="install"><summary>Install on your device</summary>
         <p>On iPhone or iPad, open Safari’s Share menu and choose Add to Home Screen. On Android or desktop, look for Install in your browser menu.</p>
@@ -40,29 +41,37 @@
         </div>
       </div>
       <p id="message" role="status" aria-live="polite"></p>
+      <section id="project-progress" class="progress-panel" hidden aria-label="Research progress"></section>
       <div id="detail"></div>
       <section id="resources" class="trace-section" hidden>
         <div class="sidebar-heading"><h3>Project records</h3><button id="add-resource">Add record</button></div>
         <div id="resource-list"></div>
       </section>
       <form id="trace-form" hidden>
-        <fieldset><legend>Project</legend>
+        <div class="form-stage"><label>Research stage<select name="stage"><option value="draft">Draft</option><option value="active">In progress</option><option value="ready">Ready for review</option></select></label><p id="stage-help">Save a draft with a title and complete the research as you work.</p></div>
+        <nav class="form-steps" aria-label="Project form sections">
+          <button type="button" data-form-step="0">1. Research brief</button><button type="button" data-form-step="1">2. Data and method</button><button type="button" data-form-step="2">3. Findings and evidence</button>
+        </nav>
+        <fieldset data-step="0"><legend>Project information</legend>
           <label>Project title<input name="title" required maxlength="160"></label>
-          <label>Research question<textarea name="question" required maxlength="2000"></textarea></label>
+          <div class="form-columns"><label>Discipline<input name="discipline" maxlength="100" placeholder="e.g. Information systems"></label><label>Target completion date<input name="targetDate" type="date"></label></div>
+          <label>Keywords<input name="keywords" maxlength="250" placeholder="Separate keywords with commas"></label>
+          <label>Abstract or research objective<textarea name="abstract" maxlength="2000"></textarea></label>
+          <label>Research question<textarea name="question" maxlength="2000"></textarea></label>
         </fieldset>
-        <fieldset><legend>Claim and evidence</legend>
-          <label>Claim<textarea name="claim" required maxlength="2000"></textarea></label>
-          <label>Relationship<select name="relationship" required><option>Supports</option><option>Contradicts</option><option>Provides context</option></select></label>
-          <label>Limitation <span class="optional">(optional)</span><textarea name="limitation" maxlength="2000"></textarea></label>
-          <label>Dataset name<input name="dataset" required maxlength="160"></label>
-          <label>Source or source status<textarea name="source" required maxlength="2000"></textarea></label>
+        <fieldset data-step="1"><legend>Data and experiment</legend>
+          <label>Dataset name<input name="dataset" maxlength="160"></label>
+          <label>Source or source status<textarea name="source" maxlength="2000"></textarea></label>
+          <label>Method<textarea name="method" maxlength="2000"></textarea></label>
+          <label>Configuration<textarea name="configuration" maxlength="2000"></textarea></label>
         </fieldset>
-        <fieldset><legend>Experiment run</legend>
-          <label>Method<textarea name="method" required maxlength="2000"></textarea></label>
-          <label>Configuration<textarea name="configuration" required maxlength="2000"></textarea></label>
-          <label>Reported result<textarea name="result" required maxlength="2000"></textarea></label>
+        <fieldset data-step="2"><legend>Findings and evidence</legend>
+          <label>Reported result<textarea name="result" maxlength="2000"></textarea></label>
+          <label>Claim<textarea name="claim" maxlength="2000"></textarea></label>
+          <label>Relationship<select name="relationship"><option value="">Select when evidence is available</option><option>Supports</option><option>Contradicts</option><option>Provides context</option></select></label>
+          <label>Limitations<textarea name="limitation" maxlength="2000"></textarea></label>
         </fieldset>
-        <div class="actions"><button type="submit" class="primary">Save on this device</button><button id="cancel" type="button">Cancel</button></div>
+        <div class="actions form-actions"><button id="form-back" type="button">Previous section</button><button id="form-next" type="button">Next section</button><button type="submit" class="primary">Save on this device</button><button id="cancel" type="button">Cancel</button></div>
       </form>
     </section>
   </main>

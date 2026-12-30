@@ -1,0 +1,372 @@
+[
+  {
+    "id": "RT-FKI-001",
+    "discipline": "Artificial intelligence",
+    "trace": {
+      "title": "Indonesian Student Feedback Sentiment Classification",
+      "question": "Does TF-IDF with logistic regression classify Indonesian course feedback more accurately than a majority baseline?",
+      "dataset": "Synthetic Indonesian course feedback",
+      "source": "Illustrative collection of 300 templated Indonesian feedback sentences, balanced across positive, neutral and negative labels. No real student comments or identifiers.",
+      "method": "Compare majority baseline with TF-IDF logistic regression on a stratified holdout.",
+      "configuration": "Illustrative 70/15/15 split, seed 42; fit vocabulary on training split only.",
+      "result": "Illustrative macro F1: logistic regression 0.78, majority baseline 0.17.",
+      "claim": "In this synthetic comparison, the trained classifier exceeds the majority baseline.",
+      "relationship": "Supports",
+      "limitation": "Templated sentences and small sample; no evidence of performance on authentic Indonesian student feedback.",
+      "resources": [
+        {
+          "id": "fa030001-f103-4000-8000-000000000001",
+          "kind": "dataset",
+          "title": "Synthetic Indonesian course feedback",
+          "source": "Illustrative collection of 300 templated Indonesian feedback sentences, balanced across positive, neutral and negative labels. No real student comments or identifiers.",
+          "license": "Synthetic student-project example; no real institutional data."
+        },
+        {
+          "id": "fa030001-f103-4000-8000-000000000002",
+          "kind": "publication",
+          "title": "Illustrative study protocol",
+          "authors": "ResearchTrace demonstration team",
+          "locator": "Fictional protocol for this sample; no publication or DOI assigned."
+        },
+        {
+          "id": "fa030001-f103-4000-8000-000000000003",
+          "kind": "claim",
+          "title": "Illustrative study finding",
+          "statement": "In this synthetic comparison, the trained classifier exceeds the majority baseline."
+        },
+        {
+          "id": "fa030001-f103-4000-8000-000000000004",
+          "kind": "run",
+          "title": "Illustrative comparison",
+          "method": "Compare majority baseline with TF-IDF logistic regression on a stratified holdout.",
+          "configuration": "Illustrative 70/15/15 split, seed 42; fit vocabulary on training split only.",
+          "result": "Illustrative macro F1: logistic regression 0.78, majority baseline 0.17.",
+          "datasetId": "fa030001-f103-4000-8000-000000000001"
+        },
+        {
+          "id": "fa030001-f103-4000-8000-000000000005",
+          "kind": "evidence",
+          "title": "Comparison supports the example finding",
+          "relationship": "Supports",
+          "claimId": "fa030001-f103-4000-8000-000000000003",
+          "sourceId": "fa030001-f103-4000-8000-000000000004",
+          "limitation": "Templated sentences and small sample; no evidence of performance on authentic Indonesian student feedback."
+        },
+        {
+          "id": "fa030001-f103-4000-8000-000000000006",
+          "kind": "evidence",
+          "title": "Dataset provenance and scope",
+          "relationship": "Provides context",
+          "claimId": "fa030001-f103-4000-8000-000000000003",
+          "sourceId": "fa030001-f103-4000-8000-000000000001",
+          "limitation": "Illustrative collection of 300 templated Indonesian feedback sentences, balanced across positive, neutral and negative labels. No real student comments or identifiers."
+        },
+        {
+          "id": "fa030001-f103-4000-8000-000000000007",
+          "kind": "evidence",
+          "title": "Study protocol context",
+          "relationship": "Provides context",
+          "claimId": "fa030001-f103-4000-8000-000000000003",
+          "sourceId": "fa030001-f103-4000-8000-000000000002",
+          "limitation": "Illustrative design; no published study is claimed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-FKI-002",
+    "discipline": "Computer networks",
+    "trace": {
+      "title": "Campus Wi-Fi Coverage and Network Quality",
+      "question": "Do additional access points reduce simulated low-signal areas in a teaching building?",
+      "dataset": "Simulated classroom Wi-Fi measurements",
+      "source": "Illustrative grid of 60 simulated signal-strength and latency measurements across three teaching floors. No real UMS network scans.",
+      "method": "Compare a baseline layout with an additional access point using matched grid locations.",
+      "configuration": "Illustrative fixed channel, identical client load and grid positions; threshold -67 dBm.",
+      "result": "Illustrative below-threshold locations: baseline 18 of 60, alternative 7 of 60.",
+      "claim": "The alternative layout reduces low-signal locations in this simulated building.",
+      "relationship": "Supports",
+      "limitation": "Propagation and client load are simplified; field measurements are needed before deployment.",
+      "resources": [
+        {
+          "id": "fa030002-f103-4000-8000-000000000001",
+          "kind": "dataset",
+          "title": "Simulated classroom Wi-Fi measurements",
+          "source": "Illustrative grid of 60 simulated signal-strength and latency measurements across three teaching floors. No real UMS network scans.",
+          "license": "Synthetic student-project example; no real institutional data."
+        },
+        {
+          "id": "fa030002-f103-4000-8000-000000000002",
+          "kind": "publication",
+          "title": "Illustrative study protocol",
+          "authors": "ResearchTrace demonstration team",
+          "locator": "Fictional protocol for this sample; no publication or DOI assigned."
+        },
+        {
+          "id": "fa030002-f103-4000-8000-000000000003",
+          "kind": "claim",
+          "title": "Illustrative study finding",
+          "statement": "The alternative layout reduces low-signal locations in this simulated building."
+        },
+        {
+          "id": "fa030002-f103-4000-8000-000000000004",
+          "kind": "run",
+          "title": "Illustrative comparison",
+          "method": "Compare a baseline layout with an additional access point using matched grid locations.",
+          "configuration": "Illustrative fixed channel, identical client load and grid positions; threshold -67 dBm.",
+          "result": "Illustrative below-threshold locations: baseline 18 of 60, alternative 7 of 60.",
+          "datasetId": "fa030002-f103-4000-8000-000000000001"
+        },
+        {
+          "id": "fa030002-f103-4000-8000-000000000005",
+          "kind": "evidence",
+          "title": "Comparison supports the example finding",
+          "relationship": "Supports",
+          "claimId": "fa030002-f103-4000-8000-000000000003",
+          "sourceId": "fa030002-f103-4000-8000-000000000004",
+          "limitation": "Propagation and client load are simplified; field measurements are needed before deployment."
+        },
+        {
+          "id": "fa030002-f103-4000-8000-000000000006",
+          "kind": "evidence",
+          "title": "Dataset provenance and scope",
+          "relationship": "Provides context",
+          "claimId": "fa030002-f103-4000-8000-000000000003",
+          "sourceId": "fa030002-f103-4000-8000-000000000001",
+          "limitation": "Illustrative grid of 60 simulated signal-strength and latency measurements across three teaching floors. No real UMS network scans."
+        },
+        {
+          "id": "fa030002-f103-4000-8000-000000000007",
+          "kind": "evidence",
+          "title": "Study protocol context",
+          "relationship": "Provides context",
+          "claimId": "fa030002-f103-4000-8000-000000000003",
+          "sourceId": "fa030002-f103-4000-8000-000000000002",
+          "limitation": "Illustrative design; no published study is claimed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-FKI-003",
+    "discipline": "Information systems",
+    "trace": {
+      "title": "Student Portal Accessibility Evaluation",
+      "question": "Which accessibility issues remain after an illustrative redesign of a student portal?",
+      "dataset": "Synthetic accessibility audit checklist",
+      "source": "Illustrative audit of 12 fabricated portal pages with keyboard, contrast, heading and form-label checks; no actual UMS portal assessment.",
+      "method": "Apply the same checklist to original and redesigned page mockups.",
+      "configuration": "Illustrative keyboard-only navigation and manual contrast review; four checks per page.",
+      "result": "Illustrative failures: original mockups 19 of 48 checks; redesigned mockups 6 of 48.",
+      "claim": "The redesign reduces checklist failures but leaves accessibility issues unresolved.",
+      "relationship": "Supports",
+      "limitation": "No assistive technology user testing; checklist results cannot establish overall accessibility compliance.",
+      "resources": [
+        {
+          "id": "fa030003-f103-4000-8000-000000000001",
+          "kind": "dataset",
+          "title": "Synthetic accessibility audit checklist",
+          "source": "Illustrative audit of 12 fabricated portal pages with keyboard, contrast, heading and form-label checks; no actual UMS portal assessment.",
+          "license": "Synthetic student-project example; no real institutional data."
+        },
+        {
+          "id": "fa030003-f103-4000-8000-000000000002",
+          "kind": "publication",
+          "title": "Illustrative study protocol",
+          "authors": "ResearchTrace demonstration team",
+          "locator": "Fictional protocol for this sample; no publication or DOI assigned."
+        },
+        {
+          "id": "fa030003-f103-4000-8000-000000000003",
+          "kind": "claim",
+          "title": "Illustrative study finding",
+          "statement": "The redesign reduces checklist failures but leaves accessibility issues unresolved."
+        },
+        {
+          "id": "fa030003-f103-4000-8000-000000000004",
+          "kind": "run",
+          "title": "Illustrative comparison",
+          "method": "Apply the same checklist to original and redesigned page mockups.",
+          "configuration": "Illustrative keyboard-only navigation and manual contrast review; four checks per page.",
+          "result": "Illustrative failures: original mockups 19 of 48 checks; redesigned mockups 6 of 48.",
+          "datasetId": "fa030003-f103-4000-8000-000000000001"
+        },
+        {
+          "id": "fa030003-f103-4000-8000-000000000005",
+          "kind": "evidence",
+          "title": "Comparison supports the example finding",
+          "relationship": "Supports",
+          "claimId": "fa030003-f103-4000-8000-000000000003",
+          "sourceId": "fa030003-f103-4000-8000-000000000004",
+          "limitation": "No assistive technology user testing; checklist results cannot establish overall accessibility compliance."
+        },
+        {
+          "id": "fa030003-f103-4000-8000-000000000006",
+          "kind": "evidence",
+          "title": "Dataset provenance and scope",
+          "relationship": "Provides context",
+          "claimId": "fa030003-f103-4000-8000-000000000003",
+          "sourceId": "fa030003-f103-4000-8000-000000000001",
+          "limitation": "Illustrative audit of 12 fabricated portal pages with keyboard, contrast, heading and form-label checks; no actual UMS portal assessment."
+        },
+        {
+          "id": "fa030003-f103-4000-8000-000000000007",
+          "kind": "evidence",
+          "title": "Study protocol context",
+          "relationship": "Provides context",
+          "claimId": "fa030003-f103-4000-8000-000000000003",
+          "sourceId": "fa030003-f103-4000-8000-000000000002",
+          "limitation": "Illustrative design; no published study is claimed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-FKI-004",
+    "discipline": "Digital communication",
+    "trace": {
+      "title": "Campus Phishing Awareness Message Design",
+      "question": "Does an illustrated awareness message improve recognition of simulated phishing cues?",
+      "dataset": "Synthetic awareness quiz responses",
+      "source": "Fabricated aggregate responses for 40 hypothetical learners on a six-item recognition quiz; no real participants or personal data.",
+      "method": "Compare matched pre-message and post-message cue recognition scores.",
+      "configuration": "Illustrative six-item quiz, equal difficulty, aggregate score only.",
+      "result": "Illustrative mean score rises from 3.1 to 4.4 of 6.",
+      "claim": "The example shows an increase in recognition scores after the message.",
+      "relationship": "Supports",
+      "limitation": "No control group, randomization or actual participants; cannot infer causal effectiveness.",
+      "resources": [
+        {
+          "id": "fa030004-f103-4000-8000-000000000001",
+          "kind": "dataset",
+          "title": "Synthetic awareness quiz responses",
+          "source": "Fabricated aggregate responses for 40 hypothetical learners on a six-item recognition quiz; no real participants or personal data.",
+          "license": "Synthetic student-project example; no real institutional data."
+        },
+        {
+          "id": "fa030004-f103-4000-8000-000000000002",
+          "kind": "publication",
+          "title": "Illustrative study protocol",
+          "authors": "ResearchTrace demonstration team",
+          "locator": "Fictional protocol for this sample; no publication or DOI assigned."
+        },
+        {
+          "id": "fa030004-f103-4000-8000-000000000003",
+          "kind": "claim",
+          "title": "Illustrative study finding",
+          "statement": "The example shows an increase in recognition scores after the message."
+        },
+        {
+          "id": "fa030004-f103-4000-8000-000000000004",
+          "kind": "run",
+          "title": "Illustrative comparison",
+          "method": "Compare matched pre-message and post-message cue recognition scores.",
+          "configuration": "Illustrative six-item quiz, equal difficulty, aggregate score only.",
+          "result": "Illustrative mean score rises from 3.1 to 4.4 of 6.",
+          "datasetId": "fa030004-f103-4000-8000-000000000001"
+        },
+        {
+          "id": "fa030004-f103-4000-8000-000000000005",
+          "kind": "evidence",
+          "title": "Comparison supports the example finding",
+          "relationship": "Supports",
+          "claimId": "fa030004-f103-4000-8000-000000000003",
+          "sourceId": "fa030004-f103-4000-8000-000000000004",
+          "limitation": "No control group, randomization or actual participants; cannot infer causal effectiveness."
+        },
+        {
+          "id": "fa030004-f103-4000-8000-000000000006",
+          "kind": "evidence",
+          "title": "Dataset provenance and scope",
+          "relationship": "Provides context",
+          "claimId": "fa030004-f103-4000-8000-000000000003",
+          "sourceId": "fa030004-f103-4000-8000-000000000001",
+          "limitation": "Fabricated aggregate responses for 40 hypothetical learners on a six-item recognition quiz; no real participants or personal data."
+        },
+        {
+          "id": "fa030004-f103-4000-8000-000000000007",
+          "kind": "evidence",
+          "title": "Study protocol context",
+          "relationship": "Provides context",
+          "claimId": "fa030004-f103-4000-8000-000000000003",
+          "sourceId": "fa030004-f103-4000-8000-000000000002",
+          "limitation": "Illustrative design; no published study is claimed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-FKI-005",
+    "discipline": "Internet of things",
+    "trace": {
+      "title": "IoT Water Quality Monitoring for a Campus Lake",
+      "question": "Can a simulated moving-average alert identify abrupt turbidity changes?",
+      "dataset": "Synthetic lake sensor time series",
+      "source": "Illustrative 144 simulated ten-minute turbidity readings including 12 injected events; no sampling of Danau Salsabila or other real water bodies.",
+      "method": "Compare fixed-threshold alerts and a five-reading moving-average deviation rule against injected event labels.",
+      "configuration": "Illustrative warm-up of five readings, fixed threshold and deviation threshold chosen in advance.",
+      "result": "Illustrative true event detections: moving average 10 of 12, fixed threshold 8 of 12; false alerts 3 and 5 respectively.",
+      "claim": "The moving-average rule detects more injected events in this synthetic series.",
+      "relationship": "Supports",
+      "limitation": "No calibrated sensors, actual site observations or environmental safety conclusions.",
+      "resources": [
+        {
+          "id": "fa030005-f103-4000-8000-000000000001",
+          "kind": "dataset",
+          "title": "Synthetic lake sensor time series",
+          "source": "Illustrative 144 simulated ten-minute turbidity readings including 12 injected events; no sampling of Danau Salsabila or other real water bodies.",
+          "license": "Synthetic student-project example; no real institutional data."
+        },
+        {
+          "id": "fa030005-f103-4000-8000-000000000002",
+          "kind": "publication",
+          "title": "Illustrative study protocol",
+          "authors": "ResearchTrace demonstration team",
+          "locator": "Fictional protocol for this sample; no publication or DOI assigned."
+        },
+        {
+          "id": "fa030005-f103-4000-8000-000000000003",
+          "kind": "claim",
+          "title": "Illustrative study finding",
+          "statement": "The moving-average rule detects more injected events in this synthetic series."
+        },
+        {
+          "id": "fa030005-f103-4000-8000-000000000004",
+          "kind": "run",
+          "title": "Illustrative comparison",
+          "method": "Compare fixed-threshold alerts and a five-reading moving-average deviation rule against injected event labels.",
+          "configuration": "Illustrative warm-up of five readings, fixed threshold and deviation threshold chosen in advance.",
+          "result": "Illustrative true event detections: moving average 10 of 12, fixed threshold 8 of 12; false alerts 3 and 5 respectively.",
+          "datasetId": "fa030005-f103-4000-8000-000000000001"
+        },
+        {
+          "id": "fa030005-f103-4000-8000-000000000005",
+          "kind": "evidence",
+          "title": "Comparison supports the example finding",
+          "relationship": "Supports",
+          "claimId": "fa030005-f103-4000-8000-000000000003",
+          "sourceId": "fa030005-f103-4000-8000-000000000004",
+          "limitation": "No calibrated sensors, actual site observations or environmental safety conclusions."
+        },
+        {
+          "id": "fa030005-f103-4000-8000-000000000006",
+          "kind": "evidence",
+          "title": "Dataset provenance and scope",
+          "relationship": "Provides context",
+          "claimId": "fa030005-f103-4000-8000-000000000003",
+          "sourceId": "fa030005-f103-4000-8000-000000000001",
+          "limitation": "Illustrative 144 simulated ten-minute turbidity readings including 12 injected events; no sampling of Danau Salsabila or other real water bodies."
+        },
+        {
+          "id": "fa030005-f103-4000-8000-000000000007",
+          "kind": "evidence",
+          "title": "Study protocol context",
+          "relationship": "Provides context",
+          "claimId": "fa030005-f103-4000-8000-000000000003",
+          "sourceId": "fa030005-f103-4000-8000-000000000002",
+          "limitation": "Illustrative design; no published study is claimed."
+        }
+      ]
+    }
+  }
+]

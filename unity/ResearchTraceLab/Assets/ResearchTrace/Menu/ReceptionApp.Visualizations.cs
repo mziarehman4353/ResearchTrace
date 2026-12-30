@@ -81,7 +81,7 @@ namespace ResearchTrace.Foundation
 
         private void DrawDatasetChart(float top)
         {
-            GUI.Label(new Rect(0, top, 480, 26), "Monthly PM2.5 averages (µg/m³)", text);
+            GUI.Label(new Rect(0, top, 480, 26), $"Monthly PM2.5 averages ({AirQualityStudy.Unit})", text);
             var plot = new Rect(43, top + 43, 440, 147);
             const float maximum = 50;
             for (int tick = 0; tick <= 5; tick++)
@@ -103,7 +103,7 @@ namespace ResearchTrace.Foundation
                     selectedMonth = i;
             }
 
-            string selection = $"{AirQualityStudy.Months[selectedMonth]} 2024  ·  {AirQualityStudy.MonthlyPm25[selectedMonth]:0} µg/m³";
+            string selection = $"{AirQualityStudy.Months[selectedMonth]} {AirQualityStudy.Year}  ·  {AirQualityStudy.MonthlyPm25[selectedMonth]:0} {AirQualityStudy.Unit}";
             GUI.Label(new Rect(0, plot.yMax + 50, 486, 29), selection, text);
             GUI.Label(new Rect(0, plot.yMax + 81, 486, 34), "Illustrative monthly values for RT-DATA-001.", text);
         }

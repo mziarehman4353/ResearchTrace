@@ -17,14 +17,24 @@ namespace ResearchTrace.Foundation
             "Connecting research records", "Reproducing an experiment", "Inside the institute",
             "Research you can trace"
         };
+        private static readonly string[] WalkthroughTitles =
+        {
+            "Welcome to the UMS-inspired campus", "Reception and information", "Research Workspace",
+            "Dataset Discovery Center", "Evidence and Publication Library", "Experimental Research Laboratory",
+            "Scientific Exhibition and Showcase", "Datacenter and Digital Infrastructure", "Explore ResearchTrace"
+        };
+        internal static bool WalkthroughRequested;
 
         private const int SampleRate = 22050;
         private const int CaptureRate = 30;
+        private const int WalkthroughCaptureRate = 24;
         private Camera filmCamera;
         private AudioSource soundtrack;
         private AudioClip soundtrackClip;
         private string[] narration;
-        private readonly float[] chapterStart = new float[Titles.Length + 1];
+        private float[] chapterStart;
+        private string[] filmTitles;
+        private bool walkthrough;
         private Texture2D white;
         private GUIStyle heading;
         private GUIStyle caption;
@@ -37,21 +47,29 @@ namespace ResearchTrace.Foundation
         private int frameCount;
         private AsyncOperation menuLoad;
         private string menuError;
+        private Texture2D umsLogo;
 
         private void Awake()
         {
+            walkthrough = WalkthroughRequested || Environment.GetEnvironmentVariable("RESEARCHTRACE_WALKTHROUGH") == "1";
+            WalkthroughRequested = false;
+            Environment.SetEnvironmentVariable("RESEARCHTRACE_WALKTHROUGH", null);
+            filmTitles = walkthrough ? WalkthroughTitles : Titles;
+            chapterStart = new float[filmTitles.Length + 1];
             Material surface = Resources.Load<Material>("ReceptionSurface");
-            TextAsset script = Resources.Load<TextAsset>("Film/Narration");
+            TextAsset script = Resources.Load<TextAsset>(walkthrough ? "Film/Walkthrough/Narration" : "Film/Narration");
             narration = script == null ? Array.Empty<string>() :
                 script.text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-            if (surface == null || narration.Length != Titles.Length)
+            if (surface == null || narration.Length != filmTitles.Length)
             {
                 Debug.LogError("The ResearchTrace film requires its narration script and the shared URP material.");
                 enabled = false;
                 return;
             }
 
-            BuildSets(surface);
+            if (walkthrough) BuildWalkthroughSet(surface);
+            else BuildSets(surface);
+            umsLogo = Resources.Load<Texture2D>("UMS/ums-logo");
             filmCamera = new GameObject("Film camera").AddComponent<Camera>();
             filmCamera.transform.SetParent(transform, false);
             filmCamera.tag = "MainCamera";
@@ -75,9 +93,9 @@ namespace ResearchTrace.Foundation
                 Environment.SetEnvironmentVariable("RESEARCHTRACE_FILM_CAPTURE", null);
                 captureFolder = Path.GetFullPath(export);
                 Directory.CreateDirectory(captureFolder);
-                frameCount = Mathf.CeilToInt(chapterStart[^1] * CaptureRate);
+                frameCount = Mathf.CeilToInt(chapterStart[^1] * (walkthrough ? WalkthroughCaptureRate : CaptureRate));
                 soundtrack.Stop();
-                StartCoroutine(Capture(audio));
+                StartCoroutine(walkthrough ? CaptureWalkthrough(audio) : Capture(audio));
             }
             #endif
         }
@@ -97,12 +115,12 @@ namespace ResearchTrace.Foundation
         {
             if (menuLoad != null) return;
             if (captureFolder != null)
-                elapsed = frame / (float)CaptureRate;
+                elapsed = frame / (float)(walkthrough ? WalkthroughCaptureRate : CaptureRate);
             else if (!finished)
                 elapsed = Time.unscaledTime - start;
 
             finished = elapsed >= chapterStart[^1];
-            while (chapter + 1 < Titles.Length && elapsed >= chapterStart[chapter + 1]) chapter++;
+            while (chapter + 1 < filmTitles.Length && elapsed >= chapterStart[chapter + 1]) chapter++;
             PresentShot();
             if (captureFolder == null)
             {
@@ -136,10 +154,17 @@ namespace ResearchTrace.Foundation
             Fill(new Rect(0, 0, width, 80), new Color(.015f, .039f, .033f, .95f));
             Fill(new Rect(0, height - 119, width, 119), new Color(.015f, .039f, .033f, .95f));
             Fill(new Rect(36, 61, 45, 3), new Color(.51f, .86f, .66f));
-            GUI.Label(new Rect(33, 10, width - 66, 57), Titles[chapter], heading);
+            GUI.Label(new Rect(33, 10, width - 66, 57), filmTitles[chapter], heading);
             float captionWidth = Mathf.Min(width - 90, 1080);
             string line = finished ? "Press R to replay" : narration[chapter];
             GUI.Label(new Rect((width - captionWidth) / 2, height - 96, captionWidth, 78), line, caption);
+            if (umsLogo != null)
+            {
+                Fill(new Rect(width - 215, 89, 191, 83), Color.white);
+                GUI.DrawTexture(new Rect(width - 207, 94, 175, 53), umsLogo, ScaleMode.ScaleToFit);
+                Fill(new Rect(width - 215, 147, 191, 25), new Color(.08f, .19f, .15f));
+                GUI.Label(new Rect(width - 207, 147, 175, 24), "FKI · Student project", GUI.skin.label);
+            }
 
             float local = elapsed - chapterStart[chapter];
             float remaining = chapterStart[chapter + 1] - elapsed;
@@ -167,12 +192,12 @@ namespace ResearchTrace.Foundation
 
         private AudioClip BuildSoundtrack(out float[] mix)
         {
-            var voices = new AudioClip[Titles.Length];
+            var voices = new AudioClip[filmTitles.Length];
             for (int i = 0; i < voices.Length; i++)
             {
-                voices[i] = Resources.Load<AudioClip>($"Film/Voice{i + 1}");
+                voices[i] = Resources.Load<AudioClip>($"{(walkthrough ? "Film/Walkthrough" : "Film")}/Voice{i + 1}");
                 float readTime = voices[i] == null ? narration[i].Length / 15f : voices[i].length;
-                chapterStart[i + 1] = chapterStart[i] + Mathf.Max(i == 5 ? 21f : 8f, readTime + 2f);
+                chapterStart[i + 1] = chapterStart[i] + Mathf.Max(walkthrough ? (i == 0 ? 15f : 9f) : (i == 5 ? 21f : 8f), readTime + 2f);
                 if (voices[i] == null) Debug.LogWarning($"ResearchTrace film narration clip {i + 1} is missing.");
             }
 

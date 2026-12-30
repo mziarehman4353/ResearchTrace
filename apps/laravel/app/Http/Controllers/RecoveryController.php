@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -17,6 +20,20 @@ class RecoveryController extends Controller
     public function send(Request $request): RedirectResponse
     {
         $email = Str::lower($request->validate(['email' => 'required|email|max:254'])['email']);
+        if (config('app.env') === 'local' && config('mail.default') === 'log') {
+            Password::sendResetLink(['email' => $email], function (User $user, string $token) {
+                $url = (new ResetPassword($token))->toMail($user)->actionUrl;
+                Cache::put('local-reset:'.$user->id, Crypt::encryptString($url),
+                    now()->addMinutes(config('auth.passwords.users.expire')));
+            });
+
+            return back()->with('status', 'Local mode uses a private reset link. No email was sent.');
+        }
+
+        if (in_array(config('mail.default'), ['log', 'array'], true)) {
+            return back()->withErrors(['email' => 'Email delivery is unavailable. Contact the administrator.']);
+        }
+
         try {
             Password::sendResetLink(['email' => $email]);
         } catch (TransportExceptionInterface) {

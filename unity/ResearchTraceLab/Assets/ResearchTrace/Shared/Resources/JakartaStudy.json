@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "projectId": "RT-JKT-001",
+  "revision": 1,
+  "year": 2024,
+  "unit": "\u00b5g/m\u00b3",
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "monthlyPm25": [
+    26,
+    24,
+    29,
+    31,
+    35,
+    40,
+    43,
+    46,
+    42,
+    39,
+    32,
+    27
+  ],
+  "hmmAccuracy": 0.74,
+  "persistenceAccuracy": 0.67,
+  "hmmF1": 0.71,
+  "persistenceF1": 0.63,
+  "records": [
+    {
+      "topic": "Project",
+      "title": "Air Quality Prediction",
+      "fields": [
+        {
+          "label": "Title",
+          "value": "Air Quality Prediction Using Temporal Probabilistic Models"
+        },
+        {
+          "label": "Question",
+          "value": "Can a hidden Markov model predict next-day PM2.5 categories better than persistence?"
+        },
+        {
+          "label": "Objective",
+          "value": "Compare both methods on the same chronological test period and document the evidence trail."
+        },
+        {
+          "label": "Team",
+          "value": "ResearchTrace student demonstration team"
+        },
+        {
+          "label": "Status",
+          "value": "Illustrative evaluation complete"
+        },
+        {
+          "label": "Records",
+          "value": "RT-DATA-001, RT-PUB-001, RT-RUN-001 and RT-CLAIM-001"
+        }
+      ]
+    },
+    {
+      "topic": "Dataset",
+      "title": "Jakarta Air Quality Dataset",
+      "fields": [
+        {
+          "label": "ID",
+          "value": "RT-DATA-001"
+        },
+        {
+          "label": "Source",
+          "value": "Synthetic demonstration representing 365 daily records from January to December 2024. No daily file or external source URL is supplied."
+        },
+        {
+          "label": "License",
+          "value": "No public license assigned to this example record."
+        },
+        {
+          "label": "Variables",
+          "value": "Date, PM2.5, temperature, humidity and station ID"
+        },
+        {
+          "label": "Preprocessing",
+          "value": "Deduplicate dates by station, fit imputation on training days only, and align next-day categories."
+        }
+      ]
+    },
+    {
+      "topic": "Evidence",
+      "title": "Scientific Evidence",
+      "fields": [
+        {
+          "label": "Publication",
+          "value": "RT-PUB-001 - Evaluating Temporal Air Quality Models. ResearchTrace student demonstration team, 2024. No DOI assigned."
+        },
+        {
+          "label": "Abstract",
+          "value": "A chronological evaluation compares next-day PM2.5 category forecasts with a persistence baseline."
+        },
+        {
+          "label": "Claim",
+          "value": "RT-CLAIM-001 - The HMM performed better on the illustrative held-out synthetic days."
+        },
+        {
+          "label": "Links",
+          "value": "RT-RUN-001 supports the claim. RT-DATA-001 supplies observational context. RT-PUB-001 qualifies the claim's scope."
+        },
+        {
+          "label": "Limitations",
+          "value": "One synthetic station and one chronological evaluation."
+        }
+      ]
+    },
+    {
+      "topic": "Experiment",
+      "title": "HMM Air Quality Run",
+      "fields": [
+        {
+          "label": "ID",
+          "value": "RT-RUN-001"
+        },
+        {
+          "label": "Dataset",
+          "value": "RT-DATA-001"
+        },
+        {
+          "label": "Method",
+          "value": "Three-state hidden Markov model compared with persistence."
+        },
+        {
+          "label": "Configuration",
+          "value": "Seed 42. After next-day alignment: 255 training, 39 validation and 70 test days."
+        },
+        {
+          "label": "Limitations",
+          "value": "One synthetic station, one split and no uncertainty intervals. Scores are illustrative."
+        }
+      ]
+    },
+    {
+      "topic": "Showcase",
+      "title": "Featured Research",
+      "fields": [
+        {
+          "label": "Study",
+          "value": "Air Quality Prediction Using Temporal Probabilistic Models"
+        },
+        {
+          "label": "Route",
+          "value": "Follow the question in the workspace, the dataset in Dataset Discovery, the claim in the library, and the experiment in the lab."
+        },
+        {
+          "label": "Data",
+          "value": "These records are synthetic examples."
+        }
+      ]
+    },
+    {
+      "topic": "Datacenter",
+      "title": "Study Provenance",
+      "fields": [
+        {
+          "label": "Origin",
+          "value": "This exhibit is loaded from the bundled Jakarta snapshot. It can run without a server."
+        },
+        {
+          "label": "Approach",
+          "value": "Provenance records where the study data came from. A revision identifies the version on display."
+        },
+        {
+          "label": "Availability",
+          "value": "The public example contains synthetic descriptions, illustrative PM2.5 values and scores. No private records or daily observation files are included."
+        }
+      ]
+    }
+  ],
+  "hasIllustrativeCharts": true
+}

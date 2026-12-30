@@ -23,6 +23,7 @@ namespace ResearchTrace.Foundation
         private Material filmSurface;
         private readonly Dictionary<(Color, float), Material> setMaterials = new();
         private ReceptionEnvironment institute;
+        private ResearchAssetMotion campusVisitor;
         private Font filmFont;
         private Transform activeSet;
         private int visibleSet = -1;
@@ -40,6 +41,7 @@ namespace ResearchTrace.Foundation
                 {
                     institute = new ReceptionEnvironment(activeSet, surface);
                     institute.Build();
+                    campusVisitor = ResearchAssetMotion.Place(activeSet, "ResearchVisitor", new Vector3(0, 0, -22), 0, "Idle");
                 }
                 else
                     StudioStage();
@@ -208,11 +210,17 @@ namespace ResearchTrace.Foundation
 
         private void PresentShot()
         {
+            if (walkthrough)
+            {
+                PresentWalkthroughShot();
+                return;
+            }
             if (visibleSet != chapter)
             {
                 if (visibleSet >= 0) sets[visibleSet].SetActive(false);
                 sets[chapter].SetActive(true);
                 visibleSet = chapter;
+                filmCamera.backgroundColor = chapter == 5 ? ReceptionEnvironment.CampusSky : new Color(.022f, .047f, .045f);
             }
             float local = elapsed - chapterStart[chapter];
             float length = chapterStart[chapter + 1] - chapterStart[chapter];
@@ -287,18 +295,30 @@ namespace ResearchTrace.Foundation
 
         private void InstitutionShot(float progress)
         {
-            if (progress < .18f)
-                Pose(ReceptionEnvironment.MenuEye, new Vector3(-3.1f, 2.2f, 1.5f), ReceptionEnvironment.MenuTarget, progress / .18f);
-            else if (progress < .30f)
+            if (progress < .15f)
+            {
+                float arrival = progress / .15f;
+                if (campusVisitor != null)
+                {
+                    campusVisitor.transform.localPosition = Vector3.Lerp(new Vector3(0, 0, -24f), new Vector3(0, 0, -16.5f), arrival);
+                    campusVisitor.SampleAction("Walk", Mathf.Repeat(arrival * 4, 1));
+                }
+                Pose(new Vector3(-5.2f, 2.6f, -29), new Vector3(-2.8f, 2.4f, -20f), ReceptionEnvironment.CampusEntrance, arrival);
+            }
+            else if (progress < .25f)
+                Pose(ReceptionEnvironment.MenuEye, new Vector3(-3.1f, 2.2f, 1.5f), ReceptionEnvironment.MenuTarget, (progress - .15f) / .10f);
+            else if (progress < .34f)
                 Pose(new Vector3(-18f, 2.28f, 15.4f), new Vector3(2, 2.3f, 16.25f),
-                    new Vector3(15, 2.8f, 19), (progress - .18f) / .12f);
+                    new Vector3(15, 2.8f, 19), (progress - .25f) / .09f);
             else
             {
-                float roomProgress = Mathf.Clamp01((progress - .30f) / .70f) * 5;
-                int room = Mathf.Min(4, Mathf.FloorToInt(roomProgress));
+                float roomProgress = Mathf.Clamp01((progress - .34f) / .66f) * 6;
+                int room = Mathf.Min(5, Mathf.FloorToInt(roomProgress));
                 float x = (room - 2) * 11f;
+                Vector3 target = room == 0 ? new Vector3(x + 3.1f, 1.45f, 27.6f) : new Vector3(x, 2.44f, 31.7f);
+                if (room == 0) institute.Assistant?.SampleWorkstation(roomProgress);
                 Pose(new Vector3(x - .42f, 1.93f, 19.9f), new Vector3(x + .4f, 2.28f, 23.8f),
-                    new Vector3(x, 2.44f, 31.7f), roomProgress - room);
+                    target, roomProgress - room);
             }
         }
 

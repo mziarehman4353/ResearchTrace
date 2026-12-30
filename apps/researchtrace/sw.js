@@ -1,9 +1,9 @@
 const prefix = `researchtrace:${self.registration.scope}:`;
-const cacheName = `${prefix}4`;
+const cacheName = `${prefix}7`;
 const shell = [
-  "./", "./index.html", "./styles.css?v=4", "./manifest.webmanifest", "./trace-example.json",
+  "./", "./index.html", "./styles.css?v=4", "./manifest.webmanifest", "./trace-example.json", "./fki-projects.json",
   "./src/app.js?v=4", "./src/storage.js?v=4", "./src/trace.js?v=4", "./src/resources.js?v=4",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable.png",
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable.png", "./icons/ums-logo.png",
 ];
 const assets = new Set(shell.map(path => new URL(path, self.registration.scope).href));
 

@@ -4,6 +4,7 @@ const animation = root.dataset.experience === "animation";
 const captions = ["ref", "heading", "caption", "detail"].map(key => root.querySelector("[data-" + key + "]"));
 const chapters = [...root.querySelectorAll("[data-chapter]")];
 const hotspots = [...root.querySelectorAll("[data-hotspot]")];
+const roomImages = [...root.querySelectorAll("[data-room-image]")];
 const companion = root.querySelector("[data-companion]");
 const play = root.querySelector("[data-play]");
 const position = root.querySelector("[data-position]");
@@ -25,6 +26,7 @@ function select(index) {
   });
   chapters.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   hotspots.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  roomImages.forEach((image, i) => { image.hidden = i !== index; });
   const next = new URL(companion.href);
   next.searchParams.set("station", station.id);
   companion.href = next.href;

@@ -1,0 +1,504 @@
+{
+    "projects": [
+        {
+            "schemaVersion": 1,
+            "projectId": "RT-FKI-001",
+            "revision": 1,
+            "hasIllustrativeCharts": false,
+            "records": [
+                {
+                    "topic": "Project",
+                    "title": "Research Project",
+                    "fields": [
+                        {
+                            "label": "Title",
+                            "value": "Indonesian Student Feedback Sentiment Classification"
+                        },
+                        {
+                            "label": "Question",
+                            "value": "Does TF-IDF with logistic regression classify Indonesian course feedback more accurately than a majority baseline?"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Dataset",
+                    "title": "Datasets",
+                    "fields": [
+                        {
+                            "label": "Synthetic Indonesian course feedback",
+                            "value": "Source: Illustrative collection of 300 templated Indonesian feedback sentences, balanced across positive, neutral and negative labels. No real student comments or identifiers.\nLicense: Synthetic student-project example; no real institutional data."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Evidence",
+                    "title": "Scientific Evidence",
+                    "fields": [
+                        {
+                            "label": "Illustrative study protocol",
+                            "value": "Authors: ResearchTrace demonstration team\nPublication reference: Fictional protocol for this sample; no publication or DOI assigned."
+                        },
+                        {
+                            "label": "Illustrative study finding",
+                            "value": "Claim: In this synthetic comparison, the trained classifier exceeds the majority baseline."
+                        },
+                        {
+                            "label": "Comparison supports the example finding",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative comparison\nRelationship: Supports\nLimitations: Templated sentences and small sample; no evidence of performance on authentic Indonesian student feedback."
+                        },
+                        {
+                            "label": "Dataset provenance and scope",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Synthetic Indonesian course feedback\nRelationship: Provides context\nLimitations: Illustrative collection of 300 templated Indonesian feedback sentences, balanced across positive, neutral and negative labels. No real student comments or identifiers."
+                        },
+                        {
+                            "label": "Study protocol context",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative study protocol\nRelationship: Provides context\nLimitations: Illustrative design; no published study is claimed."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Experiment",
+                    "title": "Experiment Runs",
+                    "fields": [
+                        {
+                            "label": "Illustrative comparison",
+                            "value": "Method: Compare majority baseline with TF-IDF logistic regression on a stratified holdout.\nConfiguration: Illustrative 70/15/15 split, seed 42; fit vocabulary on training split only.\nResults: Illustrative macro F1: logistic regression 0.78, majority baseline 0.17.\nInput dataset: Synthetic Indonesian course feedback"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Showcase",
+                    "title": "Featured Research",
+                    "fields": [
+                        {
+                            "label": "Study",
+                            "value": "Indonesian Student Feedback Sentiment Classification"
+                        },
+                        {
+                            "label": "Claim",
+                            "value": "In this synthetic comparison, the trained classifier exceeds the majority baseline."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Datacenter",
+                    "title": "Study Provenance",
+                    "fields": [
+                        {
+                            "label": "Source",
+                            "value": "Synthetic FKI sample catalog"
+                        },
+                        {
+                            "label": "Project",
+                            "value": "RT-FKI-001"
+                        },
+                        {
+                            "label": "Revision",
+                            "value": "1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "schemaVersion": 1,
+            "projectId": "RT-FKI-002",
+            "revision": 1,
+            "hasIllustrativeCharts": false,
+            "records": [
+                {
+                    "topic": "Project",
+                    "title": "Research Project",
+                    "fields": [
+                        {
+                            "label": "Title",
+                            "value": "Campus Wi-Fi Coverage and Network Quality"
+                        },
+                        {
+                            "label": "Question",
+                            "value": "Do additional access points reduce simulated low-signal areas in a teaching building?"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Dataset",
+                    "title": "Datasets",
+                    "fields": [
+                        {
+                            "label": "Simulated classroom Wi-Fi measurements",
+                            "value": "Source: Illustrative grid of 60 simulated signal-strength and latency measurements across three teaching floors. No real UMS network scans.\nLicense: Synthetic student-project example; no real institutional data."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Evidence",
+                    "title": "Scientific Evidence",
+                    "fields": [
+                        {
+                            "label": "Illustrative study protocol",
+                            "value": "Authors: ResearchTrace demonstration team\nPublication reference: Fictional protocol for this sample; no publication or DOI assigned."
+                        },
+                        {
+                            "label": "Illustrative study finding",
+                            "value": "Claim: The alternative layout reduces low-signal locations in this simulated building."
+                        },
+                        {
+                            "label": "Comparison supports the example finding",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative comparison\nRelationship: Supports\nLimitations: Propagation and client load are simplified; field measurements are needed before deployment."
+                        },
+                        {
+                            "label": "Dataset provenance and scope",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Simulated classroom Wi-Fi measurements\nRelationship: Provides context\nLimitations: Illustrative grid of 60 simulated signal-strength and latency measurements across three teaching floors. No real UMS network scans."
+                        },
+                        {
+                            "label": "Study protocol context",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative study protocol\nRelationship: Provides context\nLimitations: Illustrative design; no published study is claimed."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Experiment",
+                    "title": "Experiment Runs",
+                    "fields": [
+                        {
+                            "label": "Illustrative comparison",
+                            "value": "Method: Compare a baseline layout with an additional access point using matched grid locations.\nConfiguration: Illustrative fixed channel, identical client load and grid positions; threshold -67 dBm.\nResults: Illustrative below-threshold locations: baseline 18 of 60, alternative 7 of 60.\nInput dataset: Simulated classroom Wi-Fi measurements"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Showcase",
+                    "title": "Featured Research",
+                    "fields": [
+                        {
+                            "label": "Study",
+                            "value": "Campus Wi-Fi Coverage and Network Quality"
+                        },
+                        {
+                            "label": "Claim",
+                            "value": "The alternative layout reduces low-signal locations in this simulated building."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Datacenter",
+                    "title": "Study Provenance",
+                    "fields": [
+                        {
+                            "label": "Source",
+                            "value": "Synthetic FKI sample catalog"
+                        },
+                        {
+                            "label": "Project",
+                            "value": "RT-FKI-002"
+                        },
+                        {
+                            "label": "Revision",
+                            "value": "1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "schemaVersion": 1,
+            "projectId": "RT-FKI-003",
+            "revision": 1,
+            "hasIllustrativeCharts": false,
+            "records": [
+                {
+                    "topic": "Project",
+                    "title": "Research Project",
+                    "fields": [
+                        {
+                            "label": "Title",
+                            "value": "Student Portal Accessibility Evaluation"
+                        },
+                        {
+                            "label": "Question",
+                            "value": "Which accessibility issues remain after an illustrative redesign of a student portal?"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Dataset",
+                    "title": "Datasets",
+                    "fields": [
+                        {
+                            "label": "Synthetic accessibility audit checklist",
+                            "value": "Source: Illustrative audit of 12 fabricated portal pages with keyboard, contrast, heading and form-label checks; no actual UMS portal assessment.\nLicense: Synthetic student-project example; no real institutional data."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Evidence",
+                    "title": "Scientific Evidence",
+                    "fields": [
+                        {
+                            "label": "Illustrative study protocol",
+                            "value": "Authors: ResearchTrace demonstration team\nPublication reference: Fictional protocol for this sample; no publication or DOI assigned."
+                        },
+                        {
+                            "label": "Illustrative study finding",
+                            "value": "Claim: The redesign reduces checklist failures but leaves accessibility issues unresolved."
+                        },
+                        {
+                            "label": "Comparison supports the example finding",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative comparison\nRelationship: Supports\nLimitations: No assistive technology user testing; checklist results cannot establish overall accessibility compliance."
+                        },
+                        {
+                            "label": "Dataset provenance and scope",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Synthetic accessibility audit checklist\nRelationship: Provides context\nLimitations: Illustrative audit of 12 fabricated portal pages with keyboard, contrast, heading and form-label checks; no actual UMS portal assessment."
+                        },
+                        {
+                            "label": "Study protocol context",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative study protocol\nRelationship: Provides context\nLimitations: Illustrative design; no published study is claimed."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Experiment",
+                    "title": "Experiment Runs",
+                    "fields": [
+                        {
+                            "label": "Illustrative comparison",
+                            "value": "Method: Apply the same checklist to original and redesigned page mockups.\nConfiguration: Illustrative keyboard-only navigation and manual contrast review; four checks per page.\nResults: Illustrative failures: original mockups 19 of 48 checks; redesigned mockups 6 of 48.\nInput dataset: Synthetic accessibility audit checklist"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Showcase",
+                    "title": "Featured Research",
+                    "fields": [
+                        {
+                            "label": "Study",
+                            "value": "Student Portal Accessibility Evaluation"
+                        },
+                        {
+                            "label": "Claim",
+                            "value": "The redesign reduces checklist failures but leaves accessibility issues unresolved."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Datacenter",
+                    "title": "Study Provenance",
+                    "fields": [
+                        {
+                            "label": "Source",
+                            "value": "Synthetic FKI sample catalog"
+                        },
+                        {
+                            "label": "Project",
+                            "value": "RT-FKI-003"
+                        },
+                        {
+                            "label": "Revision",
+                            "value": "1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "schemaVersion": 1,
+            "projectId": "RT-FKI-004",
+            "revision": 1,
+            "hasIllustrativeCharts": false,
+            "records": [
+                {
+                    "topic": "Project",
+                    "title": "Research Project",
+                    "fields": [
+                        {
+                            "label": "Title",
+                            "value": "Campus Phishing Awareness Message Design"
+                        },
+                        {
+                            "label": "Question",
+                            "value": "Does an illustrated awareness message improve recognition of simulated phishing cues?"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Dataset",
+                    "title": "Datasets",
+                    "fields": [
+                        {
+                            "label": "Synthetic awareness quiz responses",
+                            "value": "Source: Fabricated aggregate responses for 40 hypothetical learners on a six-item recognition quiz; no real participants or personal data.\nLicense: Synthetic student-project example; no real institutional data."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Evidence",
+                    "title": "Scientific Evidence",
+                    "fields": [
+                        {
+                            "label": "Illustrative study protocol",
+                            "value": "Authors: ResearchTrace demonstration team\nPublication reference: Fictional protocol for this sample; no publication or DOI assigned."
+                        },
+                        {
+                            "label": "Illustrative study finding",
+                            "value": "Claim: The example shows an increase in recognition scores after the message."
+                        },
+                        {
+                            "label": "Comparison supports the example finding",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative comparison\nRelationship: Supports\nLimitations: No control group, randomization or actual participants; cannot infer causal effectiveness."
+                        },
+                        {
+                            "label": "Dataset provenance and scope",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Synthetic awareness quiz responses\nRelationship: Provides context\nLimitations: Fabricated aggregate responses for 40 hypothetical learners on a six-item recognition quiz; no real participants or personal data."
+                        },
+                        {
+                            "label": "Study protocol context",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative study protocol\nRelationship: Provides context\nLimitations: Illustrative design; no published study is claimed."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Experiment",
+                    "title": "Experiment Runs",
+                    "fields": [
+                        {
+                            "label": "Illustrative comparison",
+                            "value": "Method: Compare matched pre-message and post-message cue recognition scores.\nConfiguration: Illustrative six-item quiz, equal difficulty, aggregate score only.\nResults: Illustrative mean score rises from 3.1 to 4.4 of 6.\nInput dataset: Synthetic awareness quiz responses"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Showcase",
+                    "title": "Featured Research",
+                    "fields": [
+                        {
+                            "label": "Study",
+                            "value": "Campus Phishing Awareness Message Design"
+                        },
+                        {
+                            "label": "Claim",
+                            "value": "The example shows an increase in recognition scores after the message."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Datacenter",
+                    "title": "Study Provenance",
+                    "fields": [
+                        {
+                            "label": "Source",
+                            "value": "Synthetic FKI sample catalog"
+                        },
+                        {
+                            "label": "Project",
+                            "value": "RT-FKI-004"
+                        },
+                        {
+                            "label": "Revision",
+                            "value": "1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "schemaVersion": 1,
+            "projectId": "RT-FKI-005",
+            "revision": 1,
+            "hasIllustrativeCharts": false,
+            "records": [
+                {
+                    "topic": "Project",
+                    "title": "Research Project",
+                    "fields": [
+                        {
+                            "label": "Title",
+                            "value": "IoT Water Quality Monitoring for a Campus Lake"
+                        },
+                        {
+                            "label": "Question",
+                            "value": "Can a simulated moving-average alert identify abrupt turbidity changes?"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Dataset",
+                    "title": "Datasets",
+                    "fields": [
+                        {
+                            "label": "Synthetic lake sensor time series",
+                            "value": "Source: Illustrative 144 simulated ten-minute turbidity readings including 12 injected events; no sampling of Danau Salsabila or other real water bodies.\nLicense: Synthetic student-project example; no real institutional data."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Evidence",
+                    "title": "Scientific Evidence",
+                    "fields": [
+                        {
+                            "label": "Illustrative study protocol",
+                            "value": "Authors: ResearchTrace demonstration team\nPublication reference: Fictional protocol for this sample; no publication or DOI assigned."
+                        },
+                        {
+                            "label": "Illustrative study finding",
+                            "value": "Claim: The moving-average rule detects more injected events in this synthetic series."
+                        },
+                        {
+                            "label": "Comparison supports the example finding",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative comparison\nRelationship: Supports\nLimitations: No calibrated sensors, actual site observations or environmental safety conclusions."
+                        },
+                        {
+                            "label": "Dataset provenance and scope",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Synthetic lake sensor time series\nRelationship: Provides context\nLimitations: Illustrative 144 simulated ten-minute turbidity readings including 12 injected events; no sampling of Danau Salsabila or other real water bodies."
+                        },
+                        {
+                            "label": "Study protocol context",
+                            "value": "Claim record: Illustrative study finding\nEvidence source: Illustrative study protocol\nRelationship: Provides context\nLimitations: Illustrative design; no published study is claimed."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Experiment",
+                    "title": "Experiment Runs",
+                    "fields": [
+                        {
+                            "label": "Illustrative comparison",
+                            "value": "Method: Compare fixed-threshold alerts and a five-reading moving-average deviation rule against injected event labels.\nConfiguration: Illustrative warm-up of five readings, fixed threshold and deviation threshold chosen in advance.\nResults: Illustrative true event detections: moving average 10 of 12, fixed threshold 8 of 12; false alerts 3 and 5 respectively.\nInput dataset: Synthetic lake sensor time series"
+                        }
+                    ]
+                },
+                {
+                    "topic": "Showcase",
+                    "title": "Featured Research",
+                    "fields": [
+                        {
+                            "label": "Study",
+                            "value": "IoT Water Quality Monitoring for a Campus Lake"
+                        },
+                        {
+                            "label": "Claim",
+                            "value": "The moving-average rule detects more injected events in this synthetic series."
+                        }
+                    ]
+                },
+                {
+                    "topic": "Datacenter",
+                    "title": "Study Provenance",
+                    "fields": [
+                        {
+                            "label": "Source",
+                            "value": "Synthetic FKI sample catalog"
+                        },
+                        {
+                            "label": "Project",
+                            "value": "RT-FKI-005"
+                        },
+                        {
+                            "label": "Revision",
+                            "value": "1"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

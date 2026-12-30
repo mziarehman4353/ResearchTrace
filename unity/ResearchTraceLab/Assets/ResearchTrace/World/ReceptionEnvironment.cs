@@ -10,15 +10,18 @@ namespace ResearchTrace.Foundation
         private Transform root;
         private readonly Material template;
         private readonly Font font;
+        private readonly Material signMaterial;
         private readonly Dictionary<string, Material> finishes = new();
         internal readonly List<ResearchStation> Stations = new();
+        internal readonly List<CampusAction> CampusActions = new();
         private static readonly Color Linen = new(0.89f, 0.91f, 0.84f);
         private static readonly Color Pine = new(0.08f, 0.19f, 0.15f);
         private static readonly Color Slate = new(0.17f, 0.23f, 0.26f);
         private static readonly Color Mint = new(0.58f, 0.86f, 0.60f);
         private static readonly Color Timber = new(0.59f, 0.38f, 0.22f);
 
-        internal static readonly Vector3 Spawn = new(0, 0.05f, -9.1f);
+        internal static readonly Vector3 Spawn = new(0, 0.05f, -29f);
+        internal static readonly Vector3 ReceptionSpawn = new(0, 0.05f, -9.1f);
         internal static readonly Vector3 MenuEye = new(-5.9f, 2.35f, -8.5f);
         internal static readonly Vector3 MenuTarget = new(1.7f, 2.1f, 8.5f);
 
@@ -28,9 +31,15 @@ namespace ResearchTrace.Foundation
             root.SetParent(owner, false);
             template = surface;
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Shader signShader = Resources.Load<Shader>("WorldSignDepth");
+            if (signShader != null)
+            {
+                signMaterial = new Material(signShader) { mainTexture = font.material.mainTexture };
+                Font.textureRebuilt += RefreshSignAtlas;
+            }
         }
 
-        internal void Build()
+        internal void Build(bool includeCampus = true)
         {
             Finish("Stone", new Color(0.58f, 0.64f, 0.59f), .19f);
             Finish("Linen", Linen, .18f);
@@ -42,22 +51,36 @@ namespace ResearchTrace.Foundation
             Finish("Sky glazing", new Color(.25f, .45f, .51f), .69f);
             Finish("Seat", new Color(.21f, .38f, .33f), .14f);
             Finish("Leaves", new Color(.25f, .44f, .22f), .2f);
+            InitializeUmsIdentity();
 
-            Architecture();
+            Architecture(includeCampus);
             IdentityAndDirectory();
             Furniture();
             Lighting();
-            BuildResearchWing();
+            BuildResearchWing(includeCampus);
+            if (includeCampus)
+            {
+                BuildCampus();
+                FurnishReception();
+            }
         }
 
-        private void Architecture()
+        private void Architecture(bool includeCampus)
         {
             Box("Terrazzo floor", 0, -.18f, 0, 21, .34f, 24, "Stone", true);
             Box("Ceiling soffit", 0, 5.85f, 0, 21, .35f, 24, "Linen");
             Box("North wall center", 0, 2.85f, 11.7f, 11.5f, 5.7f, .38f, "Linen", true);
             Box("North wall west end", -9.625f, 2.85f, 11.7f, 1.75f, 5.7f, .38f, "Linen", true);
             Box("North wall east end", 9.625f, 2.85f, 11.7f, 1.75f, 5.7f, .38f, "Linen", true);
-            Box("Entry wall", 0, 2.85f, -11.7f, 21, 5.7f, .38f, "Slate", true);
+            if (includeCampus)
+            {
+                foreach (float side in new[] { -1f, 1f })
+                    Box("Entry wing wall", side * 6.35f, 2.85f, -11.7f, 8.3f, 5.7f, .38f, "Slate", true);
+                Box("Entry header", 0, 4.6f, -11.7f, 4.4f, 2.2f, .38f, "Slate", true);
+                Label("CAMPUS EXIT", 0, 3.84f, -11.49f, .24f, Linen, 180);
+            }
+            else
+                Box("Entry wall", 0, 2.85f, -11.7f, 21, 5.7f, .38f, "Slate", true);
             Box("East dividing wall", 10.35f, 2.85f, 0, .36f, 5.7f, 24, "Linen", true);
             Box("West glazing substrate", -10.35f, 2.85f, 0, .36f, 5.7f, 24, "Slate", true);
 
@@ -106,8 +129,10 @@ namespace ResearchTrace.Foundation
                 Box("ResearchTrace mark", -3.17f + i * .25f, 3.35f + height / 2, 11.01f, .13f, height, .07f, "Mint light");
             }
             Label("ResearchTrace", .48f, 3.63f, 11.00f, .66f, Linen);
-            Label("Explore. Investigate. Reproduce.", 0, 2.88f, 11.00f, .235f, Mint);
-            Label("RECEPTION AND INFORMATION", 0, 2.11f, 11.00f, .15f, Linen);
+            UmsPlaque(0, 4.46f, 11.00f, 2.34f);
+            Label("RESEARCH & INNOVATION CENTER", 0, 2.88f, 11.00f, .235f, Mint);
+            Label("FAKULTAS KOMUNIKASI DAN INFORMATIKA (FKI)", 0, 2.37f, 11.00f, .16f, Linen);
+            Label("ACADEMIC STUDENT PROJECT", 0, 1.96f, 11.00f, .16f, Linen);
 
             Box("Directory frame", 6.45f, 2.03f, 5.7f, 4.8f, 2.8f, .34f, "Slate", true);
             Box("Directory display", 6.45f, 2.03f, 5.49f, 4.54f, 2.54f, .055f, "Panel");
@@ -120,7 +145,7 @@ namespace ResearchTrace.Foundation
                 if (i < 3) Box("Directory connection", x + .5f, 2.25f, 5.43f, .82f, .024f, .016f, "Mint light");
             }
             Label("PROJECT       DATA       RUN       EVIDENCE", 6.45f, 1.90f, 5.43f, .14f, Linen);
-            Label("WEST: Workspace / Data   EAST: Library / Lab / Showcase", 6.45f, 1.23f, 5.43f, .105f, Linen);
+            Label("WEST: Workspace / Data   EAST: Library / Lab / Showcase / Datacenter", 6.45f, 1.23f, 5.43f, .09f, Linen);
             Box("Directory plinth", 6.45f, .37f, 5.78f, 3.7f, .74f, .51f, "Pine", true);
 
             Box("Entry sign backing", 0, 3.03f, -7.25f, 4.9f, .63f, .11f, "Pine");
@@ -208,9 +233,19 @@ namespace ResearchTrace.Foundation
 
         internal void ReleaseMaterials()
         {
+            if (signMaterial != null)
+            {
+                Font.textureRebuilt -= RefreshSignAtlas;
+                UnityEngine.Object.Destroy(signMaterial);
+            }
             foreach (Material material in finishes.Values)
                 UnityEngine.Object.Destroy(material);
             finishes.Clear();
+        }
+
+        private void RefreshSignAtlas(Font rebuilt)
+        {
+            if (rebuilt == font) signMaterial.mainTexture = font.material.mainTexture;
         }
 
         private void Box(string name, float x, float y, float z, float width, float height, float depth, string finish, bool solid = false)
@@ -226,8 +261,7 @@ namespace ResearchTrace.Foundation
             item.GetComponent<Renderer>().sharedMaterial = finishes[finish];
             if (!solid)
             {
-                if (type == PrimitiveType.Cube) item.GetComponent<BoxCollider>().enabled = false;
-                else item.GetComponent<SphereCollider>().enabled = false;
+                item.GetComponent<Collider>().enabled = false;
             }
             return item;
         }
@@ -246,7 +280,7 @@ namespace ResearchTrace.Foundation
             sign.anchor = TextAnchor.MiddleCenter;
             sign.alignment = TextAlignment.Center;
             sign.color = color;
-            item.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+            item.GetComponent<MeshRenderer>().sharedMaterial = signMaterial ?? font.material;
         }
     }
 }

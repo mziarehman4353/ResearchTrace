@@ -1,0 +1,9 @@
+Welcome to ResearchTrace, an FKI student project at Universitas Muhammadiyah Surakarta. This virtual campus is inspired by Campus Two, including Gedung J, the library and Siti Walidah.
+Follow the landscaped approach into the ResearchTrace Institute. Reception provides information, a visitor seating area and access to the research concourse.
+In the Research Workspace, researchers develop questions, save drafts, and organize research records. A Blender-rigged research assistant demonstrates the workstation.
+The Dataset Discovery Center documents sources, provenance and data quality. Animated scientific instruments help connect the physical equipment with the dataset records.
+The Scientific Evidence and Publication Library connects publications, claims and their supporting evidence. Reviewers can inspect a submitted revision and its documented limitations.
+In the Experimental Research Laboratory, the sampler and computer terminal demonstrate the relationship between instruments, methods, configurations and reported results.
+The Scientific Exhibition and Research Showcase presents research findings and their evidence. Five synthetic FKI project examples can be explored from the campus directory.
+The Datacenter represents the infrastructure behind ResearchTrace. A read-only Laravel exhibit connection displays the current research records and revision in Unity.
+ResearchTrace connects framework-based web programming, computer animation and a virtual research world. Explore the campus, develop a study, and follow the evidence at every station.

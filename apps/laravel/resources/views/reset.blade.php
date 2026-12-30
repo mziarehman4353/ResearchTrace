@@ -7,6 +7,8 @@
 <main class="account-page">
   <section class="account-card">
     <h1>Reset password</h1>
+    <p>Use at least 12 characters and at most 72 bytes.</p>
+    <p><a href="{{ route('password.request') }}">Request another link</a></p>
     @include('errors')
     <form method="post" action="{{ route('password.update') }}">
       @csrf

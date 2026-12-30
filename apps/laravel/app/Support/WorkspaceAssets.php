@@ -9,6 +9,7 @@ class WorkspaceAssets
     private const TYPES = [
         'styles.css' => 'text/css',
         'trace-example.json' => 'application/json',
+        'fki-projects.json' => 'application/json',
         'src/app.js' => 'text/javascript',
         'src/trace.js' => 'text/javascript',
         'src/resources.js' => 'text/javascript',
